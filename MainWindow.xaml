@@ -30,6 +30,19 @@
             <RowDefinition Height="1" />
         </Grid.RowDefinitions>
         <Grid Grid.Row="0" Margin="0,0,0,16">
+            <!-- Bouton de langue FR / EN (affiche la langue courante, clic = bascule) -->
+            <Button x:Name="LangButton"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Content="🌐 FR"
+                    FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                    Padding="12,5"
+                    Background="{StaticResource BrushBgCard}"
+                    Foreground="{StaticResource BrushTextPrimary}"
+                    BorderBrush="{StaticResource BrushBorder}"
+                    BorderThickness="1"
+                    Cursor="Hand"
+                    ToolTip="Langue / Language"
+                    Click="LangButton_Click" />
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="BLACK OPS TRACKER"
                            FontSize="20" FontWeight="Bold"

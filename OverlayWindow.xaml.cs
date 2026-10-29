@@ -67,6 +67,7 @@ namespace BO1Tracker
         public OverlayWindow(OverlayMode mode = OverlayMode.Bo1Bonus, MainWindow? owner = null)
         {
             InitializeComponent();
+            InitLanguageButton();
             Mode = mode;
             _owner = owner;
             LoadOverlaySettings();
@@ -962,6 +963,18 @@ namespace BO1Tracker
 
         /// <summary>Réduit la barre du haut aux seuls boutons ▲/▼ + fermeture,
         /// pour n'afficher que les bonus à l'écran (pratique une fois les réglages faits).</summary>
+        // ── Langue FR / EN ──
+        private void InitLanguageButton()
+        {
+            Loc.SetSkip(LangBtn);
+            LangBtn.Content = Loc.ButtonLabel;
+            Action refresh = () => LangBtn.Content = Loc.ButtonLabel;
+            Loc.Changed += refresh;
+            Closed += (_, _) => Loc.Changed -= refresh;
+        }
+
+        private void LangButton_Click(object sender, RoutedEventArgs e) => Loc.Toggle();
+
         private void CollapseButton_Click(object sender, RoutedEventArgs e)
         {
             _headerCollapsed = !_headerCollapsed;

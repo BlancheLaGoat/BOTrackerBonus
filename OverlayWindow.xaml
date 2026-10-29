@@ -78,6 +78,8 @@
                         <Button x:Name="ModeBoxBtn" Content="BOÎTE"     Style="{StaticResource ModeBtn}" Click="ModeBox_Click"/>
                     </StackPanel>
                     <StackPanel x:Name="HeaderRightControlsPanel" DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="LangBtn" Content="🌐 FR" Style="{StaticResource CtrlBtn}" Margin="0,0,4,0" Click="LangButton_Click"
+                                ToolTip="Langue / Language"/>
                         <Button x:Name="RoundsVisibilityBtn" Content="MANCHES" Style="{StaticResource CtrlBtn}" Margin="0,0,4,0" Click="RoundsVisibilityButton_Click"
                                 ToolTip="Afficher/masquer les manches spéciales dans l'overlay"/>
                         <Button x:Name="HordesVisibilityBtn" Content="HORDES" Style="{StaticResource CtrlBtn}" Margin="0,0,4,0" Click="HordesVisibilityButton_Click"

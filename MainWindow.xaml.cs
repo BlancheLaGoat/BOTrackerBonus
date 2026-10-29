@@ -455,11 +455,24 @@ public partial class MainWindow : Window
             SendTwitchRoundCommand(_dogRoundHistory, _dogStepCounts);
     }
 
+    // ── Langue FR / EN ──
+    private void InitLanguageButton()
+    {
+        Loc.SetSkip(LangButton);
+        LangButton.Content = Loc.ButtonLabel;
+        Action refresh = () => LangButton.Content = Loc.ButtonLabel;
+        Loc.Changed += refresh;
+        Closed += (_, _) => Loc.Changed -= refresh;
+        Loaded += (_, _) => Loc.Start();
+    }
+
+    private void LangButton_Click(object sender, RoutedEventArgs e) => Loc.Toggle();
+
     private void TwitchConnectButton_Click(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(TwitchClientId) || TwitchClientId == "COLLE_TON_CLIENT_ID_ICI")
         {
-            MessageBox.Show(
+            Loc.Msg(
                 "Le Client ID Twitch n'a pas été configuré dans le code de l'app.\n" +
                 "(Constante TwitchClientId dans MainWindow.xaml.cs)",
                 "Configuration manquante", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -1696,6 +1709,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        InitLanguageButton();
         BuildMapButtons();
         BuildBo2MapButtons();
         BuildToggleButtons();
@@ -1818,7 +1832,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(ZombiesRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2015,7 +2029,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(DogRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2139,7 +2153,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(Bo2DogRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2250,7 +2264,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(Bo2MobRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2363,7 +2377,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(Bo2PanzerRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2501,7 +2515,7 @@ public partial class MainWindow : Window
         var input = GetBo2TankInput(tank);
         if (!int.TryParse(input.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2559,7 +2573,7 @@ public partial class MainWindow : Window
     {
         if (!int.TryParse(Bo2GenRoundInput.Text, out int round) || round <= 0)
         {
-            MessageBox.Show("Veuillez entrer un numéro de manche valide (nombre entier positif).",
+            Loc.Msg("Veuillez entrer un numéro de manche valide (nombre entier positif).",
                             "Manche invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
@@ -2942,7 +2956,7 @@ public partial class MainWindow : Window
     // ================================================================
     private void ResetAllButton_Click(object sender, RoutedEventArgs e)
     {
-        var result = MessageBox.Show("Effacer toutes les données ?\n(manches spéciales, cycles boîte, cycles bonus BO1 + cycles bonus BO2)",
+        var result = Loc.Msg("Effacer toutes les données ?\n(manches spéciales, cycles boîte, cycles bonus BO1 + cycles bonus BO2)",
             "Tout effacer", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (result != MessageBoxResult.Yes) return;
 
@@ -2986,7 +3000,7 @@ public partial class MainWindow : Window
     private void ExportTxtButton_Click(object sender, RoutedEventArgs e)
     {
         var sb  = new StringBuilder();
-        var now = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+        var now = DateTime.Now.ToString(Loc.DateFormat);
 
         sb.AppendLine("╔══════════════════════════════════════════════════╗");
         sb.AppendLine("║           BLACK OPS TRACKER — EXPORT             ║");
@@ -3114,11 +3128,11 @@ public partial class MainWindow : Window
             sb.AppendLine();
         }
 
-        var dlg = new Microsoft.Win32.SaveFileDialog { Title = "Enregistrer le rapport", FileName = $"BlackOpsTracker_{DateTime.Now:yyyyMMdd_HHmm}.txt", DefaultExt = ".txt", Filter = "Fichier texte (*.txt)|*.txt" };
+        var dlg = new Microsoft.Win32.SaveFileDialog { Title = Loc.T("Enregistrer le rapport"), FileName = $"BlackOpsTracker_{DateTime.Now:yyyyMMdd_HHmm}.txt", DefaultExt = ".txt", Filter = Loc.T("Fichier texte (*.txt)|*.txt") };
         if (dlg.ShowDialog() == true)
         {
-            File.WriteAllText(dlg.FileName, sb.ToString(), Encoding.UTF8);
-            MessageBox.Show($"Rapport enregistré :\n{dlg.FileName}", "Enregistrement réussi", MessageBoxButton.OK, MessageBoxImage.Information);
+            File.WriteAllText(dlg.FileName, Loc.TReport(sb.ToString()), Encoding.UTF8);
+            Loc.Msg($"Rapport enregistré :\n{dlg.FileName}", "Enregistrement réussi", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
     // ================================================================
