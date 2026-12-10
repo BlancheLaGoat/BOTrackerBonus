@@ -93,7 +93,11 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="1" />
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Margin="0,0,0,16">
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <!-- Bouton de langue FR / EN (affiche la langue courante, clic = bascule) -->
             <Button x:Name="LangButton"
                     HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -112,11 +116,13 @@
                            FontFamily="Segoe UI Light" FontSize="21" FontWeight="Light"
                            Foreground="{StaticResource BrushTextPrimary}"
                            VerticalAlignment="Center" />
+            </StackPanel>
+            <!-- Onglets : 2e ligne de l en-tete -->
                 <!-- Sélecteur BO1 / BO2 -->
-                <Border Background="{StaticResource BrushBgCard}"
+                <Border Grid.Row="1" HorizontalAlignment="Left" Background="{StaticResource BrushBgCard}"
                         BorderBrush="{StaticResource BrushBorder}"
                         BorderThickness="1" CornerRadius="16"
-                        Margin="14,0,0,0" Padding="3"
+                        Margin="0,14,0,0" Padding="3"
                         VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <ToggleButton x:Name="Bo1TabButton"
@@ -192,8 +198,7 @@
                                       Click="ZombiesTabButton_Click" />
                     </StackPanel>
                 </Border>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                 <Button x:Name="ExportTxtButton"
                         Content="&#x1F4C4; ENREGISTRER"
                         VerticalAlignment="Center"

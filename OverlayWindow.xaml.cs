@@ -48,21 +48,22 @@ namespace BO1Tracker
         
 
         // ── Couleurs (correspondant exactement au tracker) ───────────────
-        private static readonly Color ColAccent     = (Color)ColorConverter.ConvertFromString("#1D9E75");
-        private static readonly Color ColAccentLight = (Color)ColorConverter.ConvertFromString("#2DD4A2");
-        private static readonly Color ColAccentDark  = (Color)ColorConverter.ConvertFromString("#0D3327");
+        private static readonly Color ColAccent     = (Color)ColorConverter.ConvertFromString("#B9B6FF");
+        private static readonly Color ColAccentLight = (Color)ColorConverter.ConvertFromString("#DAD8FF");
+        private static readonly Color ColAccentDark  = (Color)ColorConverter.ConvertFromString("#2A2850");
 
         // ── "Rouge zombie" : utilisé uniquement pour les manches spéciales et les hordes,
         // pour les distinguer visuellement du vert des bonus.
-        private static readonly Color ColZombieRed      = (Color)ColorConverter.ConvertFromString("#B3122A");
-        private static readonly Color ColZombieRedLight = (Color)ColorConverter.ConvertFromString("#FF4D5E");
-        private static readonly Color ColZombieRedDark  = (Color)ColorConverter.ConvertFromString("#330608");
-        private static readonly Color ColBgCard      = (Color)ColorConverter.ConvertFromString("#1A1A1A");
-        private static readonly Color ColBorder      = (Color)ColorConverter.ConvertFromString("#2A2A2A");
-        private static readonly Color ColTextSecond  = (Color)ColorConverter.ConvertFromString("#888888");
-        private static readonly Color ColYellow      = (Color)ColorConverter.ConvertFromString("#FFD700");
-        private static readonly Color ColYellowDark  = (Color)ColorConverter.ConvertFromString("#B8860B");
-        private static readonly Color ColBgYellow    = (Color)ColorConverter.ConvertFromString("#3D3000");
+        private static readonly Color ColZombieRed      = (Color)ColorConverter.ConvertFromString("#FF8DA1");
+        private static readonly Color ColZombieRedLight = (Color)ColorConverter.ConvertFromString("#FF8DA1");
+        private static readonly Color ColZombieRedDark  = (Color)ColorConverter.ConvertFromString("#3A1A2A");
+        private static readonly Color ColBgCard      = (Color)ColorConverter.ConvertFromString("#17162E");
+        private static readonly Color ColBorder      = (Color)ColorConverter.ConvertFromString("#34325A");
+        private static readonly Color ColTextSecond  = (Color)ColorConverter.ConvertFromString("#9894B8");
+        private static readonly Color ColYellow      = (Color)ColorConverter.ConvertFromString("#F3D27A");
+        private static readonly Color ColYellowDark  = (Color)ColorConverter.ConvertFromString("#F3D27A");
+        private static readonly Color ColBgYellow    = (Color)ColorConverter.ConvertFromString("#3A3320");
+        private static readonly Color ColBadgeText   = (Color)ColorConverter.ConvertFromString("#14122A"); // numero sur pastille lavande ou or
 
         // Fond des cases en mode transparent : quasi invisible (alpha=1) et non pas totalement Transparent.
         // Sur une fenêtre "AllowsTransparency", Windows laisse passer les clics à travers les pixels d'alpha 0 :
@@ -339,7 +340,7 @@ namespace BO1Tracker
             var tb = new TextBlock
             {
                 Text       = (enabled ? "● " : "○ ") + label.ToUpper(),
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Segoe UI"),
                 FontSize   = 11,
                 FontWeight = FontWeights.SemiBold,
                 Foreground = new SolidColorBrush(enabled ? ColAccentLight : ColTextSecond),
@@ -406,10 +407,10 @@ namespace BO1Tracker
                 Child = new TextBlock
                 {
                     Text       = order.HasValue ? $"{order}" : "",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Segoe UI"),
                     FontSize   = 15,
                     FontWeight = FontWeights.Bold,
-                    Foreground = Brushes.White,
+                    Foreground = new SolidColorBrush(ColBadgeText),
                 }
             };
 
@@ -423,7 +424,7 @@ namespace BO1Tracker
             var lblBlock = new TextBlock
             {
                 Text          = drop.Label.ToUpper(),
-                FontFamily    = new FontFamily("Consolas"),
+                FontFamily    = new FontFamily("Segoe UI"),
                 FontSize      = 11,
                 FontWeight    = FontWeights.SemiBold,
                 TextAlignment = TextAlignment.Center,
@@ -518,13 +519,13 @@ namespace BO1Tracker
             var currentBlock = new StackPanel { Orientation = Orientation.Vertical, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
             currentBlock.Children.Add(new TextBlock
             {
-                Text = title, FontFamily = new FontFamily("Consolas"), FontSize = 10,
+                Text = title, FontFamily = new FontFamily("Segoe UI"), FontSize = 10,
                 Foreground = new SolidColorBrush(ColTextSecond), Margin = new Thickness(0, 0, 0, 2),
             });
             currentBlock.Children.Add(new TextBlock
             {
                 Text = current.HasValue ? formatRound(current.Value) : "—",
-                FontFamily = new FontFamily("Consolas"), FontSize = 22, FontWeight = FontWeights.Bold,
+                FontFamily = new FontFamily("Segoe UI"), FontSize = 22, FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(ColZombieRedLight),
             });
             RoundSectionPanel.Children.Add(currentBlock);
@@ -538,7 +539,7 @@ namespace BO1Tracker
         {
             var label = new TextBlock
             {
-                Text = nextRoundLabel, FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold,
+                Text = nextRoundLabel, FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold,
                 Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center,
             };
 
@@ -580,7 +581,7 @@ namespace BO1Tracker
             var roundInput = new TextBox
             {
                 Text = $"{round}",
-                FontFamily = new FontFamily("Consolas"), FontSize = 18, FontWeight = FontWeights.Bold,
+                FontFamily = new FontFamily("Segoe UI"), FontSize = 18, FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(ColZombieRedLight), Background = Brushes.Transparent,
                 BorderThickness = new Thickness(0), CaretBrush = new SolidColorBrush(ColZombieRedLight),
                 TextAlignment = TextAlignment.Center, VerticalContentAlignment = VerticalAlignment.Center,
@@ -614,12 +615,12 @@ namespace BO1Tracker
             var hordesBlock = new StackPanel { Orientation = Orientation.Vertical, VerticalAlignment = VerticalAlignment.Center };
             hordesBlock.Children.Add(new TextBlock
             {
-                Text = "HORDES", FontFamily = new FontFamily("Consolas"), FontSize = 10,
+                Text = "HORDES", FontFamily = new FontFamily("Segoe UI"), FontSize = 10,
                 Foreground = new SolidColorBrush(ColTextSecond), Margin = new Thickness(0, 0, 0, 2),
             });
             hordesBlock.Children.Add(new TextBlock
             {
-                Text = hordes.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture), FontFamily = new FontFamily("Consolas"), FontSize = 22, FontWeight = FontWeights.Bold,
+                Text = hordes.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture), FontFamily = new FontFamily("Segoe UI"), FontSize = 22, FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(ColZombieRedLight),
             });
             ZombiesSectionPanel.Children.Add(hordesBlock);
@@ -631,7 +632,7 @@ namespace BO1Tracker
             {
                 Child = new TextBlock
                 {
-                    Text = label, FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold,
+                    Text = label, FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold,
                     Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center,
                 },
                 Background      = new SolidColorBrush(ColZombieRedDark),
@@ -674,10 +675,10 @@ namespace BO1Tracker
                 Child = new TextBlock
                 {
                     Text       = $"{order}",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Segoe UI"),
                     FontSize   = 15,
                     FontWeight = FontWeights.Bold,
-                    Foreground = Brushes.White,
+                    Foreground = new SolidColorBrush(ColBadgeText),
                 }
             };
 
@@ -694,7 +695,7 @@ namespace BO1Tracker
             var lblBlock = new TextBlock
             {
                 Text          = label.ToUpper(),
-                FontFamily    = new FontFamily("Consolas"),
+                FontFamily    = new FontFamily("Segoe UI"),
                 FontSize      = 11,
                 FontWeight    = FontWeights.SemiBold,
                 TextAlignment = TextAlignment.Center,
@@ -789,10 +790,10 @@ namespace BO1Tracker
                 Child = new TextBlock
                 {
                     Text       = order.HasValue ? $"{order}" : "",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Segoe UI"),
                     FontSize   = 15,
                     FontWeight = FontWeights.Bold,
-                    Foreground = Brushes.White,
+                    Foreground = new SolidColorBrush(ColBadgeText),
                 }
             };
 
@@ -809,7 +810,7 @@ namespace BO1Tracker
             var lbl = new TextBlock
             {
                 Text          = location.ToUpper(),
-                FontFamily    = new FontFamily("Consolas"),
+                FontFamily    = new FontFamily("Segoe UI"),
                 FontSize      = 11,
                 FontWeight    = FontWeights.SemiBold,
                 TextAlignment = TextAlignment.Center,
@@ -931,10 +932,10 @@ namespace BO1Tracker
         // ── Sélecteur de mode ────────────────────────────────────────────
         private void UpdateModeButtons()
         {
-            var active   = new SolidColorBrush(Color.FromArgb(200, 29, 158, 117));
+            var active   = new SolidColorBrush(Color.FromArgb(235, 0xB9, 0xB6, 0xFF));
             var inactive = new SolidColorBrush(Color.FromArgb(50,  255, 255, 255));
-            var fgActive   = Brushes.White;
-            var fgInactive = new SolidColorBrush(Color.FromRgb(0xAA, 0xAA, 0xAA));
+            var fgActive   = new SolidColorBrush(ColBadgeText);
+            var fgInactive = new SolidColorBrush(ColTextSecond);
 
             ModeBO1Btn.Background = Mode == OverlayMode.Bo1Bonus ? active : inactive;
             ModeBO2Btn.Background = Mode == OverlayMode.Bo2Bonus ? active : inactive;
@@ -985,10 +986,10 @@ namespace BO1Tracker
         }
 
         private bool _opaqueBackground = false;
-        private static readonly Brush RootOpaqueBrush        = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0D0D0D"));
+        private static readonly Brush RootOpaqueBrush        = new LinearGradientBrush((Color)ColorConverter.ConvertFromString("#0B0E1F"), (Color)ColorConverter.ConvertFromString("#1C1636"), 90); // nuit violette (theme Lune)
         private static readonly Brush HeaderBarDragBrush     = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#01000000")); // quasi invisible mais cliquable
-        private static readonly Brush HeaderBarOpaqueBrush   = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DD111111"));
-        private static readonly Brush ContentBarOpaqueBrush  = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CC111111"));
+        private static readonly Brush HeaderBarOpaqueBrush   = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CC0B0E1F"));
+        private static readonly Brush ContentBarOpaqueBrush  = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#00000000"));
 
         /// <summary>Bascule entre fond TOTALEMENT transparent (rien que les cartes flottent à l'écran —
         /// idéal pour OBS) et fond plein (pratique pour utiliser la fenêtre normalement sur le bureau,
