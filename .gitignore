@@ -3,3 +3,6 @@ obj/
 publish/
 .vs/
 *.user
+
+# Maquettes et fichiers de travail des séances de conception (superpowers)
+.superpowers/
