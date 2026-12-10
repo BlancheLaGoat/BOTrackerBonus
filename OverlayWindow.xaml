@@ -110,7 +110,7 @@
                     <WrapPanel x:Name="CardsPanel" Orientation="Horizontal"/>
                     <TextBlock x:Name="EmptyText"
                                FontFamily="Segoe UI" FontSize="11"
-                               Foreground="#444444" Visibility="Collapsed"/>
+                               Foreground="#9894B8" Visibility="Collapsed"/>
 
                     <!-- Manches spéciales de la map active (BO1 dog rounds, Die Rise, Mob) -->
                     <StackPanel x:Name="RoundSectionPanel" Orientation="Horizontal" Margin="0,10,0,0" Visibility="Collapsed"/>

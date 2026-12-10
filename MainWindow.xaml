@@ -1100,7 +1100,7 @@
                 Background="{StaticResource BrushBgHistory}"
                 BorderBrush="{StaticResource BrushBorder}"
                 BorderThickness="1" CornerRadius="10"
-                Padding="16,14" Visibility="Collapsed">
+                Padding="16,14" Margin="0,0,0,24" Visibility="Collapsed">
             <StackPanel>
                 <TextBlock Text="HISTORIQUE DES CYCLES BONUS"
                            FontFamily="Segoe UI" FontSize="11"
