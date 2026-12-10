@@ -224,7 +224,7 @@
 
     <!-- ══ CONTENU BO1 ══ -->
     <ScrollViewer x:Name="Bo1Panel" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-      <Grid Margin="24,10,24,20">
+      <Grid Margin="24,26,24,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />   <!-- 0  Label map -->
             <RowDefinition Height="Auto" />   <!-- 1  Boutons maps -->
@@ -243,6 +243,12 @@
             <RowDefinition Height="Auto" />   <!-- 10 Header bonus (pliable) -->
             <RowDefinition Height="Auto" />   <!-- 11 Contenu bonus (pliable, inclut ACTIVER/DÉSACTIVER) -->
         </Grid.RowDefinitions>
+
+        <!-- Cadres translucides des sections (theme Lune) : derriere le contenu, visibles avec leur section -->
+        <Border Grid.Row="0" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" />
+        <Border Grid.Row="3" Grid.RowSpan="3" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=DogLabel}" />
+        <Border Grid.Row="7" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=BoxHeaderGrid}" />
+        <Border Grid.Row="10" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=BonusHeaderGrid}" />
 
         <!-- En-tête CHOIX DE LA MAP cliquable -->
         <Grid Grid.Row="0" Margin="0,0,0,8" Cursor="Hand"
@@ -282,7 +288,7 @@
         <!-- ═══════════════════════════════════════════════════════════ -->
 
         <!-- Séparateur manches spéciales -->
-        <Rectangle x:Name="DogSeparator" Grid.Row="2" Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" />
+        <Rectangle x:Name="DogSeparator" Opacity="0" Grid.Row="2" Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" />
 
         <!-- Label manches spéciales -->
         <TextBlock x:Name="DogLabel" Grid.Row="3" Text="SPECIAL ROUNDS"
@@ -382,7 +388,7 @@
         <!-- TRACKER CYCLE DE BOÎTE (pliable)                            -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="BoxSeparator" Grid.Row="6"
+        <Rectangle x:Name="BoxSeparator" Opacity="0" Grid.Row="6"
                    Fill="{StaticResource BrushBorder}"
                    Margin="0,0,0,16" Visibility="Collapsed" />
 
@@ -451,7 +457,7 @@
         <!-- inclut ACTIVER / DÉSACTIVER DES BONUS                       -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="BonusSeparator" Grid.Row="9"
+        <Rectangle x:Name="BonusSeparator" Opacity="0" Grid.Row="9"
                    Fill="{StaticResource BrushBorder}"
                    Margin="0,0,0,16" />
 
@@ -528,7 +534,7 @@
     <!-- PANNEAU BO2                                                    -->
     <!-- ══════════════════════════════════════════════════════════════ -->
     <ScrollViewer x:Name="Bo2Panel" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
-      <Grid Margin="24,20,24,20">
+      <Grid Margin="24,26,24,20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />   <!-- 0  Label map BO2 -->
             <RowDefinition Height="Auto" />   <!-- 1  Boutons maps BO2 -->
@@ -563,6 +569,15 @@
             <RowDefinition Height="Auto" />   <!-- 24 Historique bonus -->
         </Grid.RowDefinitions>
 
+        <!-- Cadres translucides des sections (theme Lune) : derriere le contenu, visibles avec leur section -->
+        <Border Grid.Row="0" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" />
+        <Border Grid.Row="3" Grid.RowSpan="3" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=Bo2DogLabel}" />
+        <Border Grid.Row="7" Grid.RowSpan="3" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=Bo2MobLabel}" />
+        <Border Grid.Row="11" Grid.RowSpan="3" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=Bo2PanzerLabel}" />
+        <Border Grid.Row="15" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=Bo2TankLabelPanel}" />
+        <Border Grid.Row="18" Grid.RowSpan="2" Style="{StaticResource SectionCardStyle}" />
+        <Border Grid.Row="21" Grid.RowSpan="4" Style="{StaticResource SectionCardStyle}" Visibility="{Binding Visibility, ElementName=Bo2BonusLabelPanel}" />
+
         <!-- En-tête CHOIX DE LA MAP BO2 -->
         <TextBlock Grid.Row="0" Text="CHOIX DE LA MAP — BLACK OPS 2"
                    FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
@@ -577,7 +592,7 @@
         <!-- MANCHES SPÉCIALES — DIE RISE UNIQUEMENT                     -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="Bo2DogSeparator" Grid.Row="2"
+        <Rectangle x:Name="Bo2DogSeparator" Opacity="0" Grid.Row="2"
                    Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" Visibility="Collapsed" />
 
         <TextBlock x:Name="Bo2DogLabel" Grid.Row="3" Text="SPECIAL ROUNDS"
@@ -675,7 +690,7 @@
         <!-- MANCHES SPÉCIALES — MOB OF THE DEAD UNIQUEMENT (+4/+5/+6)   -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="Bo2MobSeparator" Grid.Row="6"
+        <Rectangle x:Name="Bo2MobSeparator" Opacity="0" Grid.Row="6"
                    Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" Visibility="Collapsed" />
 
         <TextBlock x:Name="Bo2MobLabel" Grid.Row="7" Text="SPECIAL ROUNDS"
@@ -790,7 +805,7 @@
         <!-- MANCHES SPÉCIALES — ORIGINS UNIQUEMENT (PANZERS, +4/+5)     -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="Bo2PanzerSeparator" Grid.Row="10"
+        <Rectangle x:Name="Bo2PanzerSeparator" Opacity="0" Grid.Row="10"
                    Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" Visibility="Collapsed" />
 
         <TextBlock x:Name="Bo2PanzerLabel" Grid.Row="11" Text="PANZER"
@@ -888,7 +903,7 @@
         <!-- BONUS DES TANKS — ORIGINS UNIQUEMENT (3 colonnes, manuel)   -->
         <!-- ═══════════════════════════════════════════════════════════ -->
 
-        <Rectangle x:Name="Bo2TankSeparator" Grid.Row="14"
+        <Rectangle x:Name="Bo2TankSeparator" Opacity="0" Grid.Row="14"
                    Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" Visibility="Collapsed" />
 
         <TextBlock x:Name="Bo2TankLabelPanel" Grid.Row="15" Text="BONUS DES TANKS"
@@ -1015,7 +1030,7 @@
         <!-- ═══════════════════════════════════════════════════════════ -->
 
         <!-- Séparateur options -->
-        <Rectangle Grid.Row="17" Fill="{StaticResource BrushBorder}" Margin="0,0,0,16" />
+        <Rectangle Grid.Row="17" Fill="{StaticResource BrushBorder}" Opacity="0" Margin="0,0,0,16" />
 
         <!-- Label toggle bonus -->
         <TextBlock Grid.Row="18" Text="ACTIVER / DESACTIVER DES BONUS"
@@ -1028,7 +1043,7 @@
                    Orientation="Horizontal" Margin="0,0,0,20" />
 
         <!-- ══ TRACKER BONUS BO2 ══ -->
-        <Rectangle x:Name="Bo2BonusSeparator" Grid.Row="20"
+        <Rectangle x:Name="Bo2BonusSeparator" Opacity="0" Grid.Row="20"
                    Fill="{StaticResource BrushBorder}"
                    Margin="0,0,0,16" Visibility="Collapsed" />
 

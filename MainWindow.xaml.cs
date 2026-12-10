@@ -648,7 +648,7 @@ public partial class MainWindow : Window
 
         if (listener == null)
         {
-            SetMultiStatus("🔴  Impossible d'ouvrir le port. Lancez l'appli en Administrateur ou changez de port.", "#FF6B6B");
+            SetMultiStatus("🔴  Impossible d'ouvrir le port. Lancez l'appli en Administrateur ou changez de port.", "#FF8DA1");
             return;
         }
 
@@ -660,7 +660,7 @@ public partial class MainWindow : Window
 
         bool fullAccess = usedPrefixes[0].Contains("*");
         if (fullAccess)
-            SetMultiStatus($"🟢  HÔTE actif sur le port {port} — partagez votre IP VPN au co-joueur", "#1D9E75");
+            SetMultiStatus($"🟢  HÔTE actif sur le port {port} — partagez votre IP VPN au co-joueur", "#7BE3B0");
         else
             SetMultiStatus($"🟡  HÔTE actif (mode limité) sur le port {port} — si le client ne se connecte pas, lancez en Administrateur", "#F0A500");
 
@@ -862,7 +862,7 @@ public partial class MainWindow : Window
                 if (joinResp.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 {
                     Dispatcher.Invoke(() =>
-                        SetMultiStatus("🔴  EXCLU — en attente de réautorisation de l'hôte...", "#FF6B6B"));
+                        SetMultiStatus("🔴  EXCLU — en attente de réautorisation de l'hôte...", "#FF8DA1"));
                     await Task.Delay(2000, ct).ContinueWith(_ => { });
                     continue;
                 }
@@ -874,7 +874,7 @@ public partial class MainWindow : Window
             catch
             {
                 Dispatcher.Invoke(() =>
-                    SetMultiStatus($"🔴  Impossible de joindre l'hôte {_hostUrl} — vérifiez l'IP et le port", "#FF6B6B"));
+                    SetMultiStatus($"🔴  Impossible de joindre l'hôte {_hostUrl} — vérifiez l'IP et le port", "#FF8DA1"));
                 await Task.Delay(2000, ct).ContinueWith(_ => { });
             }
         }
@@ -889,7 +889,7 @@ public partial class MainWindow : Window
                 if (response.StatusCode == System.Net.HttpStatusCode.Forbidden) // 403 = exclu
                 {
                     Dispatcher.Invoke(() =>
-                        SetMultiStatus("🔴  EXCLU — en attente de réautorisation de l'hôte...", "#FF6B6B"));
+                        SetMultiStatus("🔴  EXCLU — en attente de réautorisation de l'hôte...", "#FF8DA1"));
 
                     // Retenter /join toutes les 2s pour détecter une réautorisation
                     await Task.Delay(2000, ct).ContinueWith(_ => { });
@@ -952,7 +952,7 @@ public partial class MainWindow : Window
         _bannedPlayers.Clear();
         PlayersListBorder.Visibility = Visibility.Collapsed;
         PlayersListPanel.Children.Clear();
-        SetMultiStatus("⚫  Hors ligne — choisissez un mode ci-dessous", "#6B8C7A");
+        SetMultiStatus("⚫  Hors ligne — choisissez un mode ci-dessous", "#9894B8");
         DisconnectButton.Visibility = Visibility.Collapsed;
     }
 
@@ -1299,10 +1299,10 @@ public partial class MainWindow : Window
         hostRow.Children.Add(new TextBlock
         {
             Text       = $"👑  {(string.IsNullOrEmpty(hostName) ? "Hôte" : hostName)} (toi)",
-            FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+            FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
             FontSize   = 12,
             Foreground = new System.Windows.Media.SolidColorBrush(
-                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#1D9E75")),
+                (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#B9B6FF")),
             VerticalAlignment = VerticalAlignment.Center,
         });
         PlayersListPanel.Children.Add(hostRow);
@@ -1315,7 +1315,7 @@ public partial class MainWindow : Window
             row.Children.Add(new TextBlock
             {
                 Text       = $"⏳  {pseudo}  ({ip})",
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 FontSize   = 12,
                 Foreground = new System.Windows.Media.SolidColorBrush(
                     (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#F0A500")),
@@ -1324,8 +1324,8 @@ public partial class MainWindow : Window
                 MinWidth   = 260,
             });
 
-            var acceptBtn = MakePlayerButton("✔ ACCEPTER", "#1A4A30", "#1D9E75", "#A8D5BF");
-            var rejectBtn = MakePlayerButton("✖ REFUSER",  "#3D1010", "#C0392B", "#FF6B6B");
+            var acceptBtn = MakePlayerButton("✔ ACCEPTER", "#29B9B6FF", "#B9B6FF", "#DAD8FF");
+            var rejectBtn = MakePlayerButton("✖ REFUSER",  "#21FF8DA1", "#73FF8DA1", "#FF8DA1");
 
             var capturedIp     = ip;
             var capturedPseudo = pseudo;
@@ -1355,16 +1355,16 @@ public partial class MainWindow : Window
             row.Children.Add(new TextBlock
             {
                 Text       = $"🎮  {pseudo}  ({ip})",
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 FontSize   = 12,
                 Foreground = new System.Windows.Media.SolidColorBrush(
-                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#A8D5BF")),
+                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#E9E8F5")),
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin     = new Thickness(0, 0, 10, 0),
                 MinWidth   = 260,
             });
 
-            var kickBtn = MakePlayerButton("⛔ EXCLURE", "#3D1010", "#C0392B", "#FF6B6B");
+            var kickBtn = MakePlayerButton("⛔ EXCLURE", "#21FF8DA1", "#73FF8DA1", "#FF8DA1");
             var capturedIp = ip;
             kickBtn.Click += (_, _) =>
             {
@@ -1385,10 +1385,10 @@ public partial class MainWindow : Window
             row.Children.Add(new TextBlock
             {
                 Text       = $"🚫  {ip}  (exclu)",
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 FontSize   = 12,
                 Foreground = new System.Windows.Media.SolidColorBrush(
-                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FF6B6B")),
+                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FF8DA1")),
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin     = new Thickness(0, 0, 10, 0),
                 MinWidth   = 260,
@@ -1412,10 +1412,10 @@ public partial class MainWindow : Window
             PlayersListPanel.Children.Add(new TextBlock
             {
                 Text       = "   Aucun joueur connecté...",
-                FontFamily = new System.Windows.Media.FontFamily("Consolas"),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
                 FontSize   = 11,
                 Foreground = new System.Windows.Media.SolidColorBrush(
-                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#4A6A58")),
+                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#6E6A92")),
             });
         }
     }
@@ -1424,7 +1424,7 @@ public partial class MainWindow : Window
         => new()
         {
             Content         = label,
-            FontFamily      = new System.Windows.Media.FontFamily("Consolas"),
+            FontFamily      = new System.Windows.Media.FontFamily("Segoe UI"),
             FontSize        = 10,
             FontWeight      = FontWeights.Bold,
             Padding         = new Thickness(8, 4, 8, 4),
@@ -2127,8 +2127,8 @@ public partial class MainWindow : Window
             };
             var stack = new StackPanel { Orientation = Orientation.Horizontal };
             if (isCurrent)
-                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Consolas"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
-            stack.Children.Add(new TextBlock { Text = FormatRound(round), FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Segoe UI"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
+            stack.Children.Add(new TextBlock { Text = FormatRound(round), FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
             badge.Child = stack;
             badge.MouseLeftButtonUp += (_, _) => { _currentDogRound = round; _dogRoundsVersion++; UpdateDogRoundDisplay(); RenderDogHistory(); SaveState(); };
             DogHistoryPanel.Children.Add(badge);
@@ -2237,8 +2237,8 @@ public partial class MainWindow : Window
             };
             var stack = new StackPanel { Orientation = Orientation.Horizontal };
             if (isCurrent)
-                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Consolas"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
-            stack.Children.Add(new TextBlock { Text = FormatRound(round), FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Segoe UI"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
+            stack.Children.Add(new TextBlock { Text = FormatRound(round), FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
             badge.Child = stack;
             badge.MouseLeftButtonUp += (_, _) => { _currentBo2DogRound = round; _bo2DogRoundsVersion++; UpdateBo2DogRoundDisplay(); RenderBo2DogHistory(); SaveState(); };
             Bo2DogHistoryPanel.Children.Add(badge);
@@ -2350,8 +2350,8 @@ public partial class MainWindow : Window
             };
             var stack = new StackPanel { Orientation = Orientation.Horizontal };
             if (isCurrent)
-                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Consolas"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
-            stack.Children.Add(new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Segoe UI"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
+            stack.Children.Add(new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
             badge.Child = stack;
             badge.MouseLeftButtonUp += (_, _) => { _currentBo2MobRound = round; _bo2MobRoundsVersion++; UpdateBo2MobRoundDisplay(); RenderBo2MobHistory(); SaveState(); };
             Bo2MobHistoryPanel.Children.Add(badge);
@@ -2456,8 +2456,8 @@ public partial class MainWindow : Window
             };
             var stack = new StackPanel { Orientation = Orientation.Horizontal };
             if (isCurrent)
-                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Consolas"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
-            stack.Children.Add(new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+                stack.Children.Add(new TextBlock { Text = "● ", FontFamily = new FontFamily("Segoe UI"), FontSize = 11, Foreground = Brush("BrushAccent"), VerticalAlignment = VerticalAlignment.Center });
+            stack.Children.Add(new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = isCurrent ? FontWeights.Bold : FontWeights.Normal, Foreground = isCurrent ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
             badge.Child = stack;
             badge.MouseLeftButtonUp += (_, _) => { _currentBo2PanzerRound = round; _bo2PanzerRoundsVersion++; UpdateBo2PanzerRoundDisplay(); RenderBo2PanzerHistory(); SaveState(); };
             Bo2PanzerHistoryPanel.Children.Add(badge);
@@ -2560,7 +2560,7 @@ public partial class MainWindow : Window
                 Margin          = new Thickness(0, 0, 6, 6),
                 Cursor          = System.Windows.Input.Cursors.Hand,
             };
-            var tb = new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Consolas"), FontSize = 13, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center };
+            var tb = new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center };
             badge.Child = tb;
             badge.ToolTip = "Cliquer pour retirer";
             badge.MouseLeftButtonUp += (_, _) => { GetBo2TankRounds(tank).Remove(round); RenderBo2TankColumn(tank); SaveState(); };
@@ -2607,7 +2607,7 @@ public partial class MainWindow : Window
                 Margin          = new Thickness(0, 0, 6, 6),
                 Cursor          = System.Windows.Input.Cursors.Hand,
             };
-            var tb = new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Consolas"), FontSize = 13, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center };
+            var tb = new TextBlock { Text = $"{round}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center };
             badge.Child = tb;
             badge.ToolTip = "Cliquer pour retirer";
             badge.MouseLeftButtonUp += (_, _) => { _bo2GenRounds.Remove(round); RenderBo2GenHistory(); SaveState(); };
@@ -2638,11 +2638,11 @@ public partial class MainWindow : Window
             Background   = Brush("BrushAccent"), CornerRadius = new CornerRadius(10),
             Padding      = new Thickness(6, 1, 6, 1), Margin = new Thickness(0, 0, 0, 4),
             Visibility   = order.HasValue ? Visibility.Visible : Visibility.Collapsed,
-            Child        = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White },
+            Child        = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brush("BrushAccentFg") },
             HorizontalAlignment = HorizontalAlignment.Center,
         };
 
-        var label = new TextBlock { Text = drop.Label.ToUpper(), FontFamily = new FontFamily("Consolas"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = isSelected ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), MaxWidth = 90 };
+        var label = new TextBlock { Text = drop.Label.ToUpper(), FontFamily = new FontFamily("Segoe UI"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = isSelected ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), MaxWidth = 90 };
 
         var stack = new StackPanel { Orientation = Orientation.Vertical, HorizontalAlignment = HorizontalAlignment.Center };
         stack.Children.Add(orderBadge);
@@ -2662,7 +2662,7 @@ public partial class MainWindow : Window
 
         if (isSelected)
             card.Effect = new System.Windows.Media.Effects.DropShadowEffect
-                { Color = (Color)ColorConverter.ConvertFromString("#1D9E75"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
+                { Color = (Color)ColorConverter.ConvertFromString("#B9B6FF"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
 
         card.MouseEnter        += (_, _) => { if (!_selected.Contains(drop.Id)) card.BorderBrush = Brush("BrushBorderHover"); };
         card.MouseLeave        += (_, _) => { if (!_selected.Contains(drop.Id)) card.BorderBrush = Brush("BrushBorder"); };
@@ -2716,7 +2716,7 @@ public partial class MainWindow : Window
         if (_cycleHistory.Count == 0) { HistoryPanel.Children.Add(new TextBlock { Text = "Aucun cycle terminé", FontSize = 13, FontStyle = FontStyles.Italic, Foreground = Brush("BrushTextMuted") }); return; }
         foreach (var cycle in _cycleHistory.Take(5))
         {
-            HistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
+            HistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
             var badgesPanel = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
             foreach (var click in cycle.Clicks.OrderBy(c => c.Order)) badgesPanel.Children.Add(BuildHistoryBadge(click));
             HistoryPanel.Children.Add(badgesPanel);
@@ -2727,9 +2727,9 @@ public partial class MainWindow : Window
     private Border BuildHistoryBadge(ClickedDrop click)
     {
         var stack = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        stack.Children.Add(new TextBlock { Text = $"{click.Order}", FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
+        stack.Children.Add(new TextBlock { Text = $"{click.Order}", FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0) });
         stack.Children.Add(new Image { Width = 18, Height = 18, Stretch = Stretch.Uniform, Source = LoadImage(click.Drop.ImagePath), Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center });
-        stack.Children.Add(new TextBlock { Text = click.Drop.Label, FontFamily = new FontFamily("Consolas"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+        stack.Children.Add(new TextBlock { Text = click.Drop.Label, FontFamily = new FontFamily("Segoe UI"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
         return new Border { Child = stack, Background = Brush("BrushBgCard"), BorderBrush = Brush("BrushBorder"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(0, 0, 6, 6) };
     }
 
@@ -2764,32 +2764,32 @@ public partial class MainWindow : Window
         bool isLastVisited = isLastActive || isLastMemo;
 
         // Badge numéro (caché si mémo inter-cycles = pas de numéro à afficher)
-        var badgeBg    = isLastVisited ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#B8860B")) : Brush("BrushAccent");
-        var orderBadge = new Border { Background = badgeBg, CornerRadius = new CornerRadius(10), Padding = new Thickness(6, 1, 6, 1), Margin = new Thickness(0, 0, 0, 4), Visibility = order.HasValue ? Visibility.Visible : Visibility.Collapsed, Child = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White }, HorizontalAlignment = HorizontalAlignment.Center };
+        var badgeBg    = isLastVisited ? Brush("BrushGold") : Brush("BrushAccent");
+        var orderBadge = new Border { Background = badgeBg, CornerRadius = new CornerRadius(10), Padding = new Thickness(6, 1, 6, 1), Margin = new Thickness(0, 0, 0, 4), Visibility = order.HasValue ? Visibility.Visible : Visibility.Collapsed, Child = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = (isLastVisited ? Brush("BrushGoldFg") : Brush("BrushAccentFg")) }, HorizontalAlignment = HorizontalAlignment.Center };
         var boxIcon    = new Image { Width = 52, Height = 52, Stretch = Stretch.Uniform, Source = LoadLocationImage(location), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 6) };
 
         var labelFg = isLastVisited
-            ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFE066"))
+            ? Brush("BrushGold")
             : (isSelected ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"));
-        var label = new TextBlock { Text = location.ToUpper(), FontFamily = new FontFamily("Consolas"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = labelFg, MaxWidth = 90 };
+        var label = new TextBlock { Text = location.ToUpper(), FontFamily = new FontFamily("Segoe UI"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = labelFg, MaxWidth = 90 };
 
         var stack = new StackPanel { Orientation = Orientation.Vertical, HorizontalAlignment = HorizontalAlignment.Center };
         stack.Children.Add(orderBadge); stack.Children.Add(boxIcon); stack.Children.Add(new Border { Height = 6 }); stack.Children.Add(label);
 
-        var cardBg     = isLastVisited ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3D3000"))
+        var cardBg     = isLastVisited ? Brush("BrushGoldDark")
                        : (isSelected   ? Brush("BrushAccentDark") : Brush("BrushBgCard"));
-        var cardBorder = isLastVisited ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD700"))
+        var cardBorder = isLastVisited ? Brush("BrushGold")
                        : (isSelected   ? Brush("BrushAccent")     : Brush("BrushBorder"));
 
         var card = new Border { Child = stack, MinWidth = 96, Padding = new Thickness(14, 12, 14, 12), CornerRadius = new CornerRadius(10), BorderThickness = isLastVisited || isSelected ? new Thickness(2) : new Thickness(1), Background = cardBg, BorderBrush = cardBorder, Cursor = System.Windows.Input.Cursors.Hand, Margin = new Thickness(0, 0, 12, 12) };
 
         if (isLastVisited)
-            card.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = (Color)ColorConverter.ConvertFromString("#FFD700"), BlurRadius = 16, ShadowDepth = 0, Opacity = 0.6 };
+            card.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = (Color)ColorConverter.ConvertFromString("#F3D27A"), BlurRadius = 16, ShadowDepth = 0, Opacity = 0.6 };
         else if (isSelected)
-            card.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = (Color)ColorConverter.ConvertFromString("#1D9E75"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
+            card.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = (Color)ColorConverter.ConvertFromString("#B9B6FF"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
 
-        card.MouseEnter        += (_, _) => { if (!_boxSelected.Contains(location)) card.BorderBrush = isLastMemo ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD700")) : Brush("BrushBorderHover"); };
-        card.MouseLeave        += (_, _) => { if (!_boxSelected.Contains(location)) card.BorderBrush = isLastMemo ? new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFD700")) : Brush("BrushBorder"); };
+        card.MouseEnter        += (_, _) => { if (!_boxSelected.Contains(location)) card.BorderBrush = isLastMemo ? Brush("BrushGold") : Brush("BrushBorderHover"); };
+        card.MouseLeave        += (_, _) => { if (!_boxSelected.Contains(location)) card.BorderBrush = isLastMemo ? Brush("BrushGold") : Brush("BrushBorder"); };
         card.MouseLeftButtonUp += (_, _) => ToggleBox(location);
         card.ToolTip = new ToolTip { Content = "Clic gauche : visiter cet emplacement" };
         return card;
@@ -2832,7 +2832,7 @@ public partial class MainWindow : Window
         if (_boxCycleHistory.Count == 0) { BoxHistoryPanel.Children.Add(new TextBlock { Text = "Aucun cycle terminé", FontSize = 13, FontStyle = FontStyles.Italic, Foreground = Brush("BrushTextMuted") }); return; }
         foreach (var cycle in _boxCycleHistory.Take(5))
         {
-            BoxHistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
+            BoxHistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
             var badgesPanel = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
             foreach (var visit in cycle.Visits) badgesPanel.Children.Add(BuildBoxHistoryBadge(visit));
             BoxHistoryPanel.Children.Add(badgesPanel);
@@ -2843,9 +2843,9 @@ public partial class MainWindow : Window
     private Border BuildBoxHistoryBadge(VisitedBox visit)
     {
         var stack = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        stack.Children.Add(new TextBlock { Text = $"#{visit.Order}", FontFamily = new FontFamily("Consolas"), FontSize = 10, Foreground = Brush("BrushAccentLight"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
+        stack.Children.Add(new TextBlock { Text = $"#{visit.Order}", FontFamily = new FontFamily("Segoe UI"), FontSize = 10, Foreground = Brush("BrushAccentLight"), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0) });
         stack.Children.Add(new Image { Width = 18, Height = 18, Stretch = Stretch.Uniform, Source = LoadLocationImage(visit.Location), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 5, 0) });
-        stack.Children.Add(new TextBlock { Text = visit.Location, FontFamily = new FontFamily("Consolas"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
+        stack.Children.Add(new TextBlock { Text = visit.Location, FontFamily = new FontFamily("Segoe UI"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Brush("BrushTextSecondary"), VerticalAlignment = VerticalAlignment.Center });
         return new Border { Child = stack, Background = Brush("BrushBgCard"), BorderBrush = Brush("BrushBorder"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(0, 0, 6, 6) };
     }
 
@@ -3276,11 +3276,11 @@ public partial class MainWindow : Window
             Background   = Brush("BrushAccent"), CornerRadius = new CornerRadius(10),
             Padding      = new Thickness(6, 1, 6, 1), Margin = new Thickness(0, 0, 0, 4),
             Visibility   = order.HasValue ? Visibility.Visible : Visibility.Collapsed,
-            Child        = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Consolas"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brushes.White },
+            Child        = new TextBlock { Text = order.HasValue ? $"{order}" : "", FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.Bold, Foreground = Brush("BrushAccentFg") },
             HorizontalAlignment = HorizontalAlignment.Center,
         };
 
-        var label = new TextBlock { Text = drop.Label.ToUpper(), FontFamily = new FontFamily("Consolas"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = isSelected ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), MaxWidth = 90 };
+        var label = new TextBlock { Text = drop.Label.ToUpper(), FontFamily = new FontFamily("Segoe UI"), FontSize = 11, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Foreground = isSelected ? Brush("BrushAccentLight") : Brush("BrushTextSecondary"), MaxWidth = 90 };
 
         var stack = new StackPanel { Orientation = Orientation.Vertical, HorizontalAlignment = HorizontalAlignment.Center };
         stack.Children.Add(orderBadge);
@@ -3300,7 +3300,7 @@ public partial class MainWindow : Window
 
         if (isSelected)
             card.Effect = new System.Windows.Media.Effects.DropShadowEffect
-                { Color = (Color)ColorConverter.ConvertFromString("#1D9E75"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
+                { Color = (Color)ColorConverter.ConvertFromString("#B9B6FF"), BlurRadius = 14, ShadowDepth = 0, Opacity = 0.55 };
 
         card.MouseEnter        += (_, _) => { if (!_bo2Selected.Contains(drop.Id)) card.BorderBrush = Brush("BrushBorderHover"); };
         card.MouseLeave        += (_, _) => { if (!_bo2Selected.Contains(drop.Id)) card.BorderBrush = Brush("BrushBorder"); };
@@ -3352,7 +3352,7 @@ public partial class MainWindow : Window
         }
         foreach (var cycle in _bo2CycleHistory.Take(5))
         {
-            Bo2HistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Consolas"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
+            Bo2HistoryPanel.Children.Add(new TextBlock { Text = $"CYCLE {cycle.Num}", FontFamily = new FontFamily("Segoe UI"), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.White, Margin = new Thickness(0, 0, 0, 4) });
             var badgesPanel = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6) };
             foreach (var click in cycle.Clicks.OrderBy(c => c.Order)) badgesPanel.Children.Add(BuildHistoryBadge(click));
             Bo2HistoryPanel.Children.Add(badgesPanel);
