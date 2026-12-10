@@ -64,6 +64,19 @@ namespace BO1Tracker
         private static readonly Color ColYellowDark  = (Color)ColorConverter.ConvertFromString("#B8860B");
         private static readonly Color ColBgYellow    = (Color)ColorConverter.ConvertFromString("#3D3000");
 
+        // Fond des cases en mode transparent : quasi invisible (alpha=1) et non pas totalement Transparent.
+        // Sur une fenêtre "AllowsTransparency", Windows laisse passer les clics à travers les pixels d'alpha 0 :
+        // avec un fond Transparent, seul le dessin de l'icône captait le clic (ex. le marteau fin du Carpenter).
+        // Avec ce fond, TOUTE la case est cliquable, sans aucune différence visible à l'écran ni dans OBS.
+        private static readonly Brush CardHitTestBrush = CreateFrozenBrush("#01000000");
+
+        private static Brush CreateFrozenBrush(string hex)
+        {
+            var b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            b.Freeze();
+            return b;
+        }
+
         public OverlayWindow(OverlayMode mode = OverlayMode.Bo1Bonus, MainWindow? owner = null)
         {
             InitializeComponent();
@@ -270,7 +283,8 @@ namespace BO1Tracker
                     if (_showSpecialRounds) BuildBo2RoundSection();
                     break;
                 case OverlayMode.Box:
-                    BuildBoxCards();
+                    if (_owner != null) BuildBoxCardsLive();
+                    else                 BuildBoxCards();
                     break;
             }
 
@@ -438,7 +452,7 @@ namespace BO1Tracker
                 BorderThickness = new Thickness(2),
                 // En mode transparent (bouton OPAQUE/TRANSPARENT), le fond coloré de chaque case
                 // disparaît aussi : il ne reste que l'image/le texte flottant, comme le reste de l'overlay.
-                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : Brushes.Transparent,
+                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : CardHitTestBrush,
                 BorderBrush     = new SolidColorBrush(borderColor),
                 Margin          = new Thickness(0, 0, 12, 0),
                 Cursor          = Cursors.Hand,
@@ -705,7 +719,7 @@ namespace BO1Tracker
                 BorderThickness = new Thickness(2),
                 // En mode transparent (bouton OPAQUE/TRANSPARENT), le fond coloré de chaque case
                 // disparaît aussi : il ne reste que l'image/le texte flottant, comme le reste de l'overlay.
-                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : Brushes.Transparent,
+                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : CardHitTestBrush,
                 BorderBrush     = new SolidColorBrush(borderColor),
                 Margin          = new Thickness(0, 0, 12, 0),
             };
@@ -729,7 +743,34 @@ namespace BO1Tracker
             CardsPanel.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        private Border MakeBoxCard(string location, int? order, bool isLast, bool isMemo)
+        /// <summary>Affiche TOUS les emplacements de la map sélectionnée dans le tracker (gris = pas visité,
+        /// vert + numéro = visité, jaune = dernier visité ou mémo du cycle précédent) et permet de cliquer
+        /// directement dans l'overlay pour visiter / annuler, comme pour les bonus.</summary>
+        private void BuildBoxCardsLive()
+        {
+            if (_owner == null) return;
+            var locations = _owner.CurrentBoxLocationsForOverlay;
+            var selected  = _owner.BoxSelectedForOverlay;
+            var visits    = _owner.BoxVisitsForOverlay;
+            var lastMemo  = _owner.LastBoxLocationForOverlay;
+            int maxOrder  = visits.Count > 0 ? visits.Max(v => v.Order) : 0;
+
+            foreach (var loc in locations)
+            {
+                bool isSelected = selected.Contains(loc);
+                int? order      = visits.FirstOrDefault(v => v.Location == loc)?.Order;
+                bool isLast     = isSelected && order.HasValue && order.Value == maxOrder && maxOrder > 0;
+                bool isMemo     = !isSelected && loc == lastMemo;
+                CardsPanel.Children.Add(MakeBoxCard(loc, order, isLast, isMemo, clickable: true));
+            }
+
+            bool empty = CardsPanel.Children.Count == 0;
+            EmptyText.Text        = "Sélectionne une map avec boîte dans le tracker...";
+            EmptyText.Visibility  = empty ? Visibility.Visible  : Visibility.Collapsed;
+            CardsPanel.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private Border MakeBoxCard(string location, int? order, bool isLast, bool isMemo, bool clickable = false)
         {
             bool highlight  = isLast || isMemo;
             var bgColor     = highlight ? ColBgYellow : (order.HasValue ? ColAccentDark : ColBgCard);
@@ -793,10 +834,21 @@ namespace BO1Tracker
                 BorderThickness = new Thickness(2),
                 // En mode transparent (bouton OPAQUE/TRANSPARENT), le fond coloré de chaque case
                 // disparaît aussi : il ne reste que l'image/le texte flottant, comme le reste de l'overlay.
-                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : Brushes.Transparent,
+                Background      = _opaqueBackground ? new SolidColorBrush(bgColor) : CardHitTestBrush,
                 BorderBrush     = new SolidColorBrush(borderColor),
                 Margin          = new Thickness(0, 0, 12, 0),
             };
+
+            if (clickable)
+            {
+                card.Cursor = Cursors.Hand;
+                card.MouseLeftButtonUp += (_, _) =>
+                {
+                    if (_owner == null) return;
+                    _owner.ToggleBoxFromOverlay(location);
+                    RebuildCards();
+                };
+            }
 
             return card;
         }

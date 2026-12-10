@@ -2811,7 +2811,7 @@ public partial class MainWindow : Window
             _boxVisits.Add(new VisitedBox(_boxVisits.Count + 1, location));
             if (_boxSelected.Count == _currentMap.BoxLocations.Count) { FinishBoxCycle(); return; }
         }
-        RenderBoxLocations(); RenderBoxHistory(); SaveState();
+        RenderBoxLocations(); RenderBoxHistory(); SaveState(); RefreshOverlayIfOpen();
     }
 
     private void FinishBoxCycle()
@@ -2823,7 +2823,7 @@ public partial class MainWindow : Window
         _boxSelected = []; _boxVisits = [];
         var anim = new DoubleAnimation(0.15, 1.0, TimeSpan.FromMilliseconds(400)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
         BoxLocationsPanel.BeginAnimation(OpacityProperty, anim);
-        RenderBoxLocations(); RenderBoxHistory(); SaveState();
+        RenderBoxLocations(); RenderBoxHistory(); SaveState(); RefreshOverlayIfOpen();
     }
 
     private void RenderBoxHistory()
@@ -2850,10 +2850,10 @@ public partial class MainWindow : Window
     }
 
     private void ResetBoxCycleButton_Click(object sender, RoutedEventArgs e)
-        { _lastVisitedLocation = null; _boxSelected = []; _boxVisits = []; RenderBoxLocations(); RenderBoxHistory(); SaveState(); }
+        { _lastVisitedLocation = null; _boxSelected = []; _boxVisits = []; RenderBoxLocations(); RenderBoxHistory(); SaveState(); RefreshOverlayIfOpen(); }
 
     private void ResetBoxHistoryButton_Click(object sender, RoutedEventArgs e)
-        { _boxCycleHistory = []; _boxCycleCount = 0; _boxSelected = []; _boxVisits = []; RenderBoxLocations(); RenderBoxHistory(); SaveState(); }
+        { _boxCycleHistory = []; _boxCycleCount = 0; _boxSelected = []; _boxVisits = []; RenderBoxLocations(); RenderBoxHistory(); SaveState(); RefreshOverlayIfOpen(); }
 
     // ── Overlay OBS ────────────────────────────────────────────────────
     private OverlayWindow? _overlay;
@@ -2908,6 +2908,14 @@ public partial class MainWindow : Window
     /// <summary>Appelé par l'overlay quand on clique un bonus dedans : réutilise exactement la même logique que le tracker principal.</summary>
     internal void ToggleDropFromOverlay(string id)    => ToggleDrop(id);
     internal void ToggleBo2DropFromOverlay(string id) => ToggleBo2Drop(id);
+
+    // ── Boîte mystère, pour l'overlay (mêmes données que RenderBoxLocations) ──
+    internal IReadOnlyList<string> CurrentBoxLocationsForOverlay => _currentMap?.BoxLocations ?? [];
+    internal HashSet<string>       BoxSelectedForOverlay         => _boxSelected;
+    internal List<VisitedBox>      BoxVisitsForOverlay           => _boxVisits;
+    internal string?               LastBoxLocationForOverlay     => _lastVisitedLocation;
+    /// <summary>Appelé par l'overlay quand on clique un emplacement : même logique que le tracker (fin de cycle incluse).</summary>
+    internal void ToggleBoxFromOverlay(string location) => ToggleBox(location);
 
     // ── Bonus optionnels activables/désactivables (Carpenter, Fire Sale, ...), pour l'overlay ──
     internal List<(string Id, string Label, bool Enabled)> Bo1ToggleablesForOverlay =>

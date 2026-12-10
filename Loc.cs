@@ -119,6 +119,7 @@ public static class Loc
         ("x", "Sélectionne une map dans le tracker...", "Select a map in the tracker..."),
         ("x", "En attente du premier bonus...", "Waiting for the first bonus..."),
         ("x", "En attente du premier emplacement...", "Waiting for the first location..."),
+        ("x", "Sélectionne une map avec boîte dans le tracker...", "Select a map with a mystery box in the tracker..."),
         ("c", "Erreur abonnement chat : session Twitch indisponible (reconnexion nécessaire ?).", "Error subscribing to chat: Twitch session unavailable (reconnection needed?)."),
         ("c", "Erreur abonnement chat : {err}", "Error subscribing to chat: {err}"),
         ("c", "Client ID invalide ou refusé par Twitch (", "Invalid Client ID or refused by Twitch ("),
