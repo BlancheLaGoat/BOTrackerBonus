@@ -10,7 +10,8 @@
 
     <Window.Resources>
         <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="FontSize"   Value="11" />
             <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}" />
             <Setter Property="Margin"     Value="0,0,0,10" />
@@ -23,6 +24,69 @@
         <RowDefinition Height="*" />      <!-- 1  Content panels -->
     </Grid.RowDefinitions>
 
+    <!-- == FOND LUNE : degrade nuit + halo + etoiles (decor seul, ne capte aucun clic) == -->
+    <Border Grid.RowSpan="2" Background="{StaticResource BrushWindowGradient}" IsHitTestVisible="False" />
+    <Border Grid.RowSpan="2" Background="{StaticResource BrushWindowGlow}" IsHitTestVisible="False" />
+    <Viewbox Grid.RowSpan="2" Stretch="UniformToFill" IsHitTestVisible="False">
+        <Canvas Width="1000" Height="800">
+                <Ellipse Canvas.Left="266" Canvas.Top="545" Width="1.6" Height="1.6" Fill="White" Opacity="0.62" />
+                <Ellipse Canvas.Left="297" Canvas.Top="127" Width="1.6" Height="1.6" Fill="White" Opacity="0.40" />
+                <Ellipse Canvas.Left="782" Canvas.Top="712" Width="1.1" Height="1.1" Fill="White" Opacity="0.51" />
+                <Ellipse Canvas.Left="414" Canvas.Top="17" Width="2.2" Height="2.2" Fill="White" Opacity="0.54" />
+                <Ellipse Canvas.Left="485" Canvas.Top="495" Width="1.1" Height="1.1" Fill="White" Opacity="0.72" />
+                <Ellipse Canvas.Left="117" Canvas.Top="502" Width="2.2" Height="2.2" Fill="White" Opacity="0.45" />
+                <Ellipse Canvas.Left="97" Canvas.Top="586" Width="1.1" Height="1.1" Fill="White" Opacity="0.35" />
+                <Ellipse Canvas.Left="318" Canvas.Top="226" Width="1.1" Height="1.1" Fill="White" Opacity="0.53" />
+                <Ellipse Canvas.Left="785" Canvas.Top="478" Width="1.6" Height="1.6" Fill="White" Opacity="0.69" />
+                <Ellipse Canvas.Left="474" Canvas.Top="590" Width="1.1" Height="1.1" Fill="White" Opacity="0.39" />
+                <Ellipse Canvas.Left="7" Canvas.Top="451" Width="2.2" Height="2.2" Fill="White" Opacity="0.67" />
+                <Ellipse Canvas.Left="239" Canvas.Top="238" Width="1.1" Height="1.1" Fill="White" Opacity="0.74" />
+                <Ellipse Canvas.Left="257" Canvas.Top="92" Width="2.2" Height="2.2" Fill="White" Opacity="0.35" />
+                <Ellipse Canvas.Left="740" Canvas.Top="126" Width="1.1" Height="1.1" Fill="White" Opacity="0.87" />
+                <Ellipse Canvas.Left="18" Canvas.Top="173" Width="2.2" Height="2.2" Fill="White" Opacity="0.52" />
+                <Ellipse Canvas.Left="642" Canvas.Top="719" Width="1.6" Height="1.6" Fill="White" Opacity="0.58" />
+                <Ellipse Canvas.Left="665" Canvas.Top="729" Width="1.6" Height="1.6" Fill="White" Opacity="0.49" />
+                <Ellipse Canvas.Left="74" Canvas.Top="766" Width="1.6" Height="1.6" Fill="White" Opacity="0.72" />
+                <Ellipse Canvas.Left="319" Canvas.Top="111" Width="1.6" Height="1.6" Fill="White" Opacity="0.37" />
+                <Ellipse Canvas.Left="521" Canvas.Top="650" Width="2.2" Height="2.2" Fill="White" Opacity="0.77" />
+                <Ellipse Canvas.Left="235" Canvas.Top="272" Width="2.2" Height="2.2" Fill="White" Opacity="0.76" />
+                <Ellipse Canvas.Left="588" Canvas.Top="60" Width="2.2" Height="2.2" Fill="White" Opacity="0.40" />
+                <Ellipse Canvas.Left="907" Canvas.Top="84" Width="1.1" Height="1.1" Fill="White" Opacity="0.40" />
+                <Ellipse Canvas.Left="821" Canvas.Top="496" Width="1.1" Height="1.1" Fill="White" Opacity="0.49" />
+                <Ellipse Canvas.Left="365" Canvas.Top="235" Width="2.2" Height="2.2" Fill="White" Opacity="0.74" />
+                <Ellipse Canvas.Left="641" Canvas.Top="324" Width="1.6" Height="1.6" Fill="White" Opacity="0.56" />
+                <Ellipse Canvas.Left="363" Canvas.Top="545" Width="1.1" Height="1.1" Fill="White" Opacity="0.74" />
+                <Ellipse Canvas.Left="230" Canvas.Top="373" Width="2.2" Height="2.2" Fill="White" Opacity="0.50" />
+                <Ellipse Canvas.Left="379" Canvas.Top="251" Width="2.2" Height="2.2" Fill="White" Opacity="0.51" />
+                <Ellipse Canvas.Left="413" Canvas.Top="667" Width="2.2" Height="2.2" Fill="White" Opacity="0.49" />
+                <Ellipse Canvas.Left="289" Canvas.Top="499" Width="1.1" Height="1.1" Fill="White" Opacity="0.47" />
+                <Ellipse Canvas.Left="543" Canvas.Top="391" Width="1.1" Height="1.1" Fill="White" Opacity="0.76" />
+                <Ellipse Canvas.Left="901" Canvas.Top="130" Width="2.2" Height="2.2" Fill="White" Opacity="0.39" />
+                <Ellipse Canvas.Left="672" Canvas.Top="208" Width="1.1" Height="1.1" Fill="White" Opacity="0.77" />
+                <Ellipse Canvas.Left="507" Canvas.Top="313" Width="2.2" Height="2.2" Fill="White" Opacity="0.62" />
+                <Ellipse Canvas.Left="643" Canvas.Top="499" Width="1.1" Height="1.1" Fill="White" Opacity="0.70" />
+                <Ellipse Canvas.Left="186" Canvas.Top="486" Width="1.1" Height="1.1" Fill="White" Opacity="0.77" />
+                <Ellipse Canvas.Left="631" Canvas.Top="620" Width="1.1" Height="1.1" Fill="White" Opacity="0.53" />
+                <Ellipse Canvas.Left="18" Canvas.Top="582" Width="1.1" Height="1.1" Fill="White" Opacity="0.66" />
+                <Ellipse Canvas.Left="515" Canvas.Top="777" Width="2.2" Height="2.2" Fill="White" Opacity="0.75" />
+                <Ellipse Canvas.Left="532" Canvas.Top="469" Width="1.6" Height="1.6" Fill="White" Opacity="0.59" />
+                <Ellipse Canvas.Left="305" Canvas.Top="347" Width="1.6" Height="1.6" Fill="White" Opacity="0.78" />
+                <Ellipse Canvas.Left="405" Canvas.Top="759" Width="2.2" Height="2.2" Fill="White" Opacity="0.68" />
+                <Ellipse Canvas.Left="479" Canvas.Top="161" Width="2.2" Height="2.2" Fill="White" Opacity="0.88" />
+                <Ellipse Canvas.Left="221" Canvas.Top="196" Width="1.6" Height="1.6" Fill="White" Opacity="0.83" />
+                <Ellipse Canvas.Left="17" Canvas.Top="287" Width="1.6" Height="1.6" Fill="White" Opacity="0.79" />
+                <Ellipse Canvas.Left="127" Canvas.Top="786" Width="1.1" Height="1.1" Fill="White" Opacity="0.43" />
+                <Ellipse Canvas.Left="553" Canvas.Top="252" Width="1.1" Height="1.1" Fill="White" Opacity="0.43" />
+                <Ellipse Canvas.Left="298" Canvas.Top="564" Width="1.6" Height="1.6" Fill="White" Opacity="0.37" />
+                <Ellipse Canvas.Left="361" Canvas.Top="777" Width="1.1" Height="1.1" Fill="White" Opacity="0.44" />
+                <Ellipse Canvas.Left="807" Canvas.Top="654" Width="1.6" Height="1.6" Fill="White" Opacity="0.78" />
+                <Ellipse Canvas.Left="68" Canvas.Top="367" Width="2.2" Height="2.2" Fill="White" Opacity="0.87" />
+                <Ellipse Canvas.Left="251" Canvas.Top="422" Width="1.1" Height="1.1" Fill="White" Opacity="0.35" />
+                <Ellipse Canvas.Left="484" Canvas.Top="271" Width="1.1" Height="1.1" Fill="White" Opacity="0.47" />
+                <Ellipse Canvas.Left="815" Canvas.Top="280" Width="1.1" Height="1.1" Fill="White" Opacity="0.53" />
+        </Canvas>
+    </Viewbox>
+
     <!-- ══ HEADER PARTAGÉ ══ -->
     <Grid Grid.Row="0" Margin="24,20,24,4">
         <Grid.RowDefinitions>
@@ -34,7 +98,7 @@
             <Button x:Name="LangButton"
                     HorizontalAlignment="Right" VerticalAlignment="Center"
                     Content="🌐 FR"
-                    FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                    FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                     Padding="12,5"
                     Background="{StaticResource BrushBgCard}"
                     Foreground="{StaticResource BrushTextPrimary}"
@@ -44,24 +108,24 @@
                     ToolTip="Langue / Language"
                     Click="LangButton_Click" />
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="BLACK OPS TRACKER"
-                           FontSize="20" FontWeight="Bold"
+                <TextBlock Text="B&#x2009;L&#x2009;A&#x2009;C&#x2009;K&#x2009;&#x2009;&#x2009;O&#x2009;P&#x2009;S&#x2009;&#x2009;&#x2009;T&#x2009;R&#x2009;A&#x2009;C&#x2009;K&#x2009;E&#x2009;R"
+                           FontFamily="Segoe UI Light" FontSize="21" FontWeight="Light"
                            Foreground="{StaticResource BrushTextPrimary}"
                            VerticalAlignment="Center" />
                 <!-- Sélecteur BO1 / BO2 -->
                 <Border Background="{StaticResource BrushBgCard}"
                         BorderBrush="{StaticResource BrushBorder}"
-                        BorderThickness="1" CornerRadius="6"
+                        BorderThickness="1" CornerRadius="16"
                         Margin="14,0,0,0" Padding="3"
                         VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <ToggleButton x:Name="Bo1TabButton"
                                       Content="BO1"
                                       IsChecked="True"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
-                                      Background="{StaticResource BrushAccentDark}"
-                                      Foreground="{StaticResource BrushAccentLight}"
+                                      Background="{StaticResource BrushAccent}"
+                                      Foreground="{StaticResource BrushAccentFg}"
                                       BorderBrush="{StaticResource BrushAccent}"
                                       BorderThickness="1"
                                       Cursor="Hand"
@@ -69,7 +133,7 @@
                         <ToggleButton x:Name="Bo2TabButton"
                                       Content="BO2"
                                       IsChecked="False"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
                                       Margin="4,0,0,0"
                                       Background="{StaticResource BrushBgCard}"
@@ -81,7 +145,7 @@
                         <ToggleButton x:Name="MultiTabButton"
                                       Content="MULTI"
                                       IsChecked="False"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
                                       Margin="4,0,0,0"
                                       Background="{StaticResource BrushBgCard}"
@@ -93,7 +157,7 @@
                         <ToggleButton x:Name="TwitchTabButton"
                                       Content="TWITCH"
                                       IsChecked="False"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
                                       Margin="4,0,0,0"
                                       Background="{StaticResource BrushBgCard}"
@@ -105,7 +169,7 @@
                         <ToggleButton x:Name="ResetTrackerTabButton"
                                       Content="RESET"
                                       IsChecked="False"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
                                       Margin="4,0,0,0"
                                       Background="{StaticResource BrushBgCard}"
@@ -117,7 +181,7 @@
                         <ToggleButton x:Name="ZombiesTabButton"
                                       Content="ZOMBIES"
                                       IsChecked="False"
-                                      FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                                      FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                                       Padding="14,5"
                                       Margin="4,0,0,0"
                                       Background="{StaticResource BrushBgCard}"
@@ -133,11 +197,11 @@
                 <Button x:Name="ExportTxtButton"
                         Content="&#x1F4C4; ENREGISTRER"
                         VerticalAlignment="Center"
-                        FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                        FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                         Padding="14,8"
                         Margin="0,0,8,0"
-                        Background="{StaticResource BrushAccentDark}"
-                        Foreground="{StaticResource BrushAccentLight}"
+                        Background="{StaticResource BrushAccent}"
+                        Foreground="{StaticResource BrushAccentFg}"
                         BorderBrush="{StaticResource BrushAccent}"
                         BorderThickness="1"
                         Cursor="Hand"
@@ -145,11 +209,11 @@
                 <Button x:Name="ResetAllButton"
                         Content="&#x1F5D1; TOUT EFFACER"
                         VerticalAlignment="Center"
-                        FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                        FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                         Padding="14,8"
-                        Background="#3D1010"
-                        Foreground="#FF6B6B"
-                        BorderBrush="#C0392B"
+                        Background="{StaticResource BrushRoseDark}"
+                        Foreground="{StaticResource BrushRose}"
+                        BorderBrush="{StaticResource BrushDisabledBorder}"
                         BorderThickness="1"
                         Cursor="Hand"
                         Click="ResetAllButton_Click" />
@@ -185,7 +249,7 @@
               MouseLeftButtonUp="MapHeader_Click">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="CHOIX DE LA MAP"
-                           FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                           FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                            Foreground="{StaticResource BrushTextMuted}"
                            VerticalAlignment="Center" />
                 <!-- Map sélectionnée inline (visible quand collapsed) -->
@@ -197,13 +261,13 @@
                         Visibility="Collapsed"
                         VerticalAlignment="Center">
                     <TextBlock x:Name="MapSelectedInlineText"
-                               FontFamily="Consolas" FontSize="10"
+                               FontFamily="Segoe UI" FontSize="10"
                                Foreground="{StaticResource BrushAccentLight}" />
                 </Border>
             </StackPanel>
             <TextBlock x:Name="MapChevron"
                        Text="▼"
-                       FontFamily="Consolas" FontSize="10"
+                       FontFamily="Segoe UI" FontSize="10"
                        Foreground="{StaticResource BrushTextMuted}"
                        HorizontalAlignment="Right"
                        VerticalAlignment="Center" />
@@ -230,11 +294,11 @@
                 <TextBlock Text="Première manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <TextBox x:Name="DogRoundInput"
                          Width="60" Height="32"
-                         FontFamily="Consolas" FontSize="14"
+                         FontFamily="Segoe UI" FontSize="14"
                          VerticalContentAlignment="Center"
                          HorizontalContentAlignment="Center"
                          Background="{StaticResource BrushBgCard}"
@@ -260,39 +324,39 @@
                 <TextBlock Text="Prochaine manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <Border x:Name="DogNext4Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,8,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="DogNext4Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+4 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+4 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="DogNext4Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="DogNext5Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,0,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="DogNext5Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+5 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+5 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="DogNext5Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
@@ -332,7 +396,7 @@
                            VerticalAlignment="Center"/>
                 <TextBlock x:Name="BoxChevron"
                            Text="▼"
-                           FontFamily="Consolas" FontSize="10"
+                           FontFamily="Segoe UI" FontSize="10"
                            Foreground="{StaticResource BrushTextMuted}"
                            DockPanel.Dock="Right"
                            Margin="10,0,0,0"
@@ -401,7 +465,7 @@
                            VerticalAlignment="Center"/>
                 <TextBlock x:Name="BonusChevron"
                            Text="▼"
-                           FontFamily="Consolas" FontSize="10"
+                           FontFamily="Segoe UI" FontSize="10"
                            Foreground="{StaticResource BrushTextMuted}"
                            DockPanel.Dock="Right"
                            Margin="10,0,0,0"
@@ -501,7 +565,7 @@
 
         <!-- En-tête CHOIX DE LA MAP BO2 -->
         <TextBlock Grid.Row="0" Text="CHOIX DE LA MAP — BLACK OPS 2"
-                   FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                   FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                    Foreground="{StaticResource BrushTextMuted}"
                    Margin="0,0,0,10" />
 
@@ -524,11 +588,11 @@
                 <TextBlock Text="Première manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <TextBox x:Name="Bo2DogRoundInput"
                          Width="60" Height="32"
-                         FontFamily="Consolas" FontSize="14"
+                         FontFamily="Segoe UI" FontSize="14"
                          VerticalContentAlignment="Center"
                          HorizontalContentAlignment="Center"
                          Background="{StaticResource BrushBgCard}"
@@ -554,39 +618,39 @@
                 <TextBlock Text="Prochaine manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <Border x:Name="Bo2DogNext4Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,8,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2DogNext4Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+4 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+4 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2DogNext4Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="Bo2DogNext5Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,0,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2DogNext5Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+5 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+5 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2DogNext5Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
@@ -622,11 +686,11 @@
                 <TextBlock Text="Première manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <TextBox x:Name="Bo2MobRoundInput"
                          Width="60" Height="32"
-                         FontFamily="Consolas" FontSize="14"
+                         FontFamily="Segoe UI" FontSize="14"
                          VerticalContentAlignment="Center"
                          HorizontalContentAlignment="Center"
                          Background="{StaticResource BrushBgCard}"
@@ -652,56 +716,56 @@
                 <TextBlock Text="Prochaine manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <Border x:Name="Bo2MobNext4Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,8,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2MobNext4Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+4 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+4 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2MobNext4Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="Bo2MobNext5Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,8,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2MobNext5Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+5 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+5 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2MobNext5Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="Bo2MobNext6Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,0,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2MobNext6Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+6 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+6 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2MobNext6Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
@@ -737,11 +801,11 @@
                 <TextBlock Text="Première manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <TextBox x:Name="Bo2PanzerRoundInput"
                          Width="60" Height="32"
-                         FontFamily="Consolas" FontSize="14"
+                         FontFamily="Segoe UI" FontSize="14"
                          VerticalContentAlignment="Center"
                          HorizontalContentAlignment="Center"
                          Background="{StaticResource BrushBgCard}"
@@ -767,39 +831,39 @@
                 <TextBlock Text="Prochaine manche :"
                            VerticalAlignment="Center"
                            Foreground="{StaticResource BrushTextSecondary}"
-                           FontFamily="Consolas" FontSize="13"
+                           FontFamily="Segoe UI" FontSize="13"
                            Margin="0,0,10,0" />
                 <Border x:Name="Bo2PanzerNext4Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,8,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2PanzerNext4Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+4 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+4 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2PanzerNext4Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Border x:Name="Bo2PanzerNext5Badge"
-                        Background="{StaticResource BrushAccentDark}"
-                        BorderBrush="{StaticResource BrushAccent}"
+                        Background="{StaticResource BrushRoseDark}"
+                        BorderBrush="{StaticResource BrushRose}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,6" Margin="0,0,0,0"
                         Cursor="Hand"
                         MouseLeftButtonUp="Bo2PanzerNext5Badge_Click">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="+5 → " FontFamily="Consolas" FontSize="13"
+                        <TextBlock Text="+5 → " FontFamily="Segoe UI" FontSize="13"
                                    Foreground="{StaticResource BrushTextMuted}"
                                    VerticalAlignment="Center" />
                         <TextBlock x:Name="Bo2PanzerNext5Text"
-                                   FontFamily="Consolas" FontSize="15" FontWeight="Bold"
-                                   Foreground="{StaticResource BrushAccentLight}"
+                                   FontFamily="Segoe UI" FontSize="15" FontWeight="Bold"
+                                   Foreground="{StaticResource BrushTextPrimary}"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
@@ -842,7 +906,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <TextBox x:Name="Bo2Tank1RoundInput"
                                  Width="55" Height="30"
-                                 FontFamily="Consolas" FontSize="13"
+                                 FontFamily="Segoe UI" FontSize="13"
                                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                  Background="{StaticResource BrushBgCard}"
                                  Foreground="{StaticResource BrushTextPrimary}"
@@ -854,8 +918,8 @@
                                 Click="AddBo2TankRoundButton_Click" />
                     </StackPanel>
                     <WrapPanel x:Name="Bo2Tank1HistoryPanel" Orientation="Horizontal" Margin="0,0,0,8" />
-                    <TextBlock Text="EFFACER" Tag="1" Foreground="#B05050"
-                               FontFamily="Consolas" FontSize="10" Cursor="Hand"
+                    <TextBlock Text="EFFACER" Tag="1" Foreground="{StaticResource BrushRose}"
+                               FontFamily="Segoe UI" FontSize="10" Cursor="Hand"
                                MouseLeftButtonUp="ResetBo2TankRoundsButton_Click" />
                 </StackPanel>
             </Border>
@@ -870,7 +934,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <TextBox x:Name="Bo2Tank2RoundInput"
                                  Width="55" Height="30"
-                                 FontFamily="Consolas" FontSize="13"
+                                 FontFamily="Segoe UI" FontSize="13"
                                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                  Background="{StaticResource BrushBgCard}"
                                  Foreground="{StaticResource BrushTextPrimary}"
@@ -882,8 +946,8 @@
                                 Click="AddBo2TankRoundButton_Click" />
                     </StackPanel>
                     <WrapPanel x:Name="Bo2Tank2HistoryPanel" Orientation="Horizontal" Margin="0,0,0,8" />
-                    <TextBlock Text="EFFACER" Tag="2" Foreground="#B05050"
-                               FontFamily="Consolas" FontSize="10" Cursor="Hand"
+                    <TextBlock Text="EFFACER" Tag="2" Foreground="{StaticResource BrushRose}"
+                               FontFamily="Segoe UI" FontSize="10" Cursor="Hand"
                                MouseLeftButtonUp="ResetBo2TankRoundsButton_Click" />
                 </StackPanel>
             </Border>
@@ -898,7 +962,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <TextBox x:Name="Bo2Tank3RoundInput"
                                  Width="55" Height="30"
-                                 FontFamily="Consolas" FontSize="13"
+                                 FontFamily="Segoe UI" FontSize="13"
                                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                  Background="{StaticResource BrushBgCard}"
                                  Foreground="{StaticResource BrushTextPrimary}"
@@ -910,8 +974,8 @@
                                 Click="AddBo2TankRoundButton_Click" />
                     </StackPanel>
                     <WrapPanel x:Name="Bo2Tank3HistoryPanel" Orientation="Horizontal" Margin="0,0,0,8" />
-                    <TextBlock Text="EFFACER" Tag="3" Foreground="#B05050"
-                               FontFamily="Consolas" FontSize="10" Cursor="Hand"
+                    <TextBlock Text="EFFACER" Tag="3" Foreground="{StaticResource BrushRose}"
+                               FontFamily="Segoe UI" FontSize="10" Cursor="Hand"
                                MouseLeftButtonUp="ResetBo2TankRoundsButton_Click" />
                 </StackPanel>
             </Border>
@@ -926,7 +990,7 @@
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <TextBox x:Name="Bo2GenRoundInput"
                                  Width="55" Height="30"
-                                 FontFamily="Consolas" FontSize="13"
+                                 FontFamily="Segoe UI" FontSize="13"
                                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                                  Background="{StaticResource BrushBgCard}"
                                  Foreground="{StaticResource BrushTextPrimary}"
@@ -938,8 +1002,8 @@
                                 Click="AddBo2GenRoundButton_Click" />
                     </StackPanel>
                     <WrapPanel x:Name="Bo2GenHistoryPanel" Orientation="Horizontal" Margin="0,0,0,8" />
-                    <TextBlock Text="EFFACER" Foreground="#B05050"
-                               FontFamily="Consolas" FontSize="10" Cursor="Hand"
+                    <TextBlock Text="EFFACER" Foreground="{StaticResource BrushRose}"
+                               FontFamily="Segoe UI" FontSize="10" Cursor="Hand"
                                MouseLeftButtonUp="ResetBo2GenRoundsButton_Click" />
                 </StackPanel>
             </Border>
@@ -955,7 +1019,7 @@
 
         <!-- Label toggle bonus -->
         <TextBlock Grid.Row="18" Text="ACTIVER / DESACTIVER DES BONUS"
-                   FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                   FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                    Foreground="{StaticResource BrushTextMuted}"
                    Margin="0,0,0,10" />
 
@@ -984,11 +1048,11 @@
                         ToolTip="Ouvre l'overlay OBS en mode Bonus BO2"/>
             </DockPanel>
             <TextBlock Text="TRACKER CYCLE DE BONUS"
-                       FontFamily="Consolas" FontSize="11"
+                       FontFamily="Segoe UI" FontSize="11"
                        Foreground="{StaticResource BrushTextMuted}"
                        Margin="0" />
             <TextBlock Text="CLIQUE SUR LES BONUS AU FUR ET À MESURE QU'ILS TOMBENT"
-                       FontFamily="Consolas" FontSize="11"
+                       FontFamily="Segoe UI" FontSize="11"
                        Foreground="{StaticResource BrushTextMuted}"
                        Margin="0" />
         </StackPanel>
@@ -1019,7 +1083,7 @@
                 Padding="16,14" Visibility="Collapsed">
             <StackPanel>
                 <TextBlock Text="HISTORIQUE DES CYCLES BONUS"
-                           FontFamily="Consolas" FontSize="11"
+                           FontFamily="Segoe UI" FontSize="11"
                            Foreground="{StaticResource BrushTextMuted}"
                            Margin="0,0,0,10" />
                 <StackPanel x:Name="Bo2HistoryPanel" />
@@ -1035,16 +1099,16 @@
 
         <!-- PANNEAU MULTIJOUEUR -->
         <Border x:Name="MultiPanelBorder"
-                Background="#0D1B14"
-                BorderBrush="#1D9E75"
+                Background="{StaticResource BrushBgCard}"
+                BorderBrush="{StaticResource BrushAccent}"
                 BorderThickness="1" CornerRadius="10"
                 Margin="0,0,0,10">
             <StackPanel>
                 <!-- En-tête -->
                 <Border Padding="16,12" CornerRadius="10">
                     <TextBlock Text="🌐 MULTIJOUEUR (Radmin VPN / Hamachi)"
-                               FontFamily="Consolas" FontSize="11" FontWeight="Bold"
-                               Foreground="#1D9E75" VerticalAlignment="Center" />
+                               FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                               Foreground="{StaticResource BrushAccent}" VerticalAlignment="Center" />
                 </Border>
 
                 <!-- Contenu -->
@@ -1052,40 +1116,40 @@
 
                 <!-- Statut de connexion -->
                 <Border x:Name="MultiStatusBorder"
-                        Background="#0A110D"
-                        BorderBrush="#1D3A28"
+                        Background="{StaticResource BrushBgHistory}"
+                        BorderBrush="{StaticResource BrushBorder}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,8" Margin="0,0,0,12">
                     <TextBlock x:Name="MultiStatusText"
                                Text="⚫  Hors ligne — choisissez un mode ci-dessous"
-                               FontFamily="Consolas" FontSize="12"
-                               Foreground="#6B8C7A" />
+                               FontFamily="Segoe UI" FontSize="12"
+                               Foreground="{StaticResource BrushTextSecondary}" />
                 </Border>
 
                 <!-- Pseudo du joueur -->
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                    <TextBlock Text="TON PSEUDO  " FontFamily="Consolas" FontSize="11"
-                               FontWeight="Bold" Foreground="#6BAA88"
+                    <TextBlock Text="TON PSEUDO  " FontFamily="Segoe UI" FontSize="11"
+                               FontWeight="Bold" Foreground="{StaticResource BrushTextSecondary}"
                                VerticalAlignment="Center" />
                     <TextBox x:Name="PlayerNameBox"
                              Width="160" Height="28"
                              Text=""
-                             FontFamily="Consolas" FontSize="12"
+                             FontFamily="Segoe UI" FontSize="12"
                              VerticalContentAlignment="Center"
-                             Background="#0D1B14" Foreground="#A8D5BF"
-                             BorderBrush="#1D3A28" BorderThickness="1"
+                             Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
+                             BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                              MaxLength="24" />
                 </StackPanel>
 
                 <!-- Liste joueurs connectés (visible hôte uniquement) -->
                 <Border x:Name="PlayersListBorder"
-                        Background="#0A110D" BorderBrush="#1D3A28"
+                        Background="{StaticResource BrushBgHistory}" BorderBrush="{StaticResource BrushBorder}"
                         BorderThickness="1" CornerRadius="6"
                         Padding="12,8" Margin="0,0,0,12"
                         Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="JOUEURS CONNECTÉS" FontFamily="Consolas" FontSize="10"
-                                   FontWeight="Bold" Foreground="#1D9E75" Margin="0,0,0,6" />
+                        <TextBlock Text="JOUEURS CONNECTÉS" FontFamily="Segoe UI" FontSize="10"
+                                   FontWeight="Bold" Foreground="{StaticResource BrushAccent}" Margin="0,0,0,6" />
                         <StackPanel x:Name="PlayersListPanel" />
                     </StackPanel>
                 </Border>
@@ -1094,27 +1158,27 @@
                 <StackPanel Orientation="Horizontal">
 
                     <!-- HÔTE -->
-                    <Border Background="#0A1F16" BorderBrush="#1D9E75" BorderThickness="1"
+                    <Border Background="{StaticResource BrushSectionBg}" BorderBrush="{StaticResource BrushAccent}" BorderThickness="1"
                             CornerRadius="8" Padding="12,10" Margin="0,0,10,0">
                         <StackPanel>
-                            <TextBlock Text="MOI = HÔTE" FontFamily="Consolas" FontSize="10"
-                                       FontWeight="Bold" Foreground="#1D9E75" Margin="0,0,0,8" />
+                            <TextBlock Text="MOI = HÔTE" FontFamily="Segoe UI" FontSize="10"
+                                       FontWeight="Bold" Foreground="{StaticResource BrushAccent}" Margin="0,0,0,8" />
                             <StackPanel Orientation="Horizontal">
                                 <TextBox x:Name="HostPortBox"
                                          Width="60" Height="28"
                                          Text="5757"
-                                         FontFamily="Consolas" FontSize="12"
+                                         FontFamily="Segoe UI" FontSize="12"
                                          VerticalContentAlignment="Center"
                                          HorizontalContentAlignment="Center"
-                                         Background="#0D1B14" Foreground="#A8D5BF"
-                                         BorderBrush="#1D3A28" BorderThickness="1"
+                                         Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
+                                         BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                                          Margin="0,0,8,0" />
                                 <Button x:Name="StartHostButton"
                                         Content="HÉBERGER"
-                                        FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                        FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                                         Padding="12,6"
-                                        Background="#1A4A30" Foreground="#A8D5BF"
-                                        BorderBrush="#1D9E75" BorderThickness="1"
+                                        Background="{StaticResource BrushAccentDark}" Foreground="{StaticResource BrushTextPrimary}"
+                                        BorderBrush="{StaticResource BrushAccent}" BorderThickness="1"
                                         Cursor="Hand"
                                         Click="StartHostButton_Click" />
                             </StackPanel>
@@ -1122,36 +1186,36 @@
                     </Border>
 
                     <!-- REJOINDRE -->
-                    <Border Background="#0A1F16" BorderBrush="#2D5A40" BorderThickness="1"
+                    <Border Background="{StaticResource BrushSectionBg}" BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                             CornerRadius="8" Padding="12,10" Margin="0,0,10,0">
                         <StackPanel>
-                            <TextBlock Text="REJOINDRE UN HÔTE" FontFamily="Consolas" FontSize="10"
-                                       FontWeight="Bold" Foreground="#6BAA88" Margin="0,0,0,8" />
+                            <TextBlock Text="REJOINDRE UN HÔTE" FontFamily="Segoe UI" FontSize="10"
+                                       FontWeight="Bold" Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,8" />
                             <StackPanel Orientation="Horizontal">
                                 <TextBox x:Name="ClientIpBox"
                                          Width="130" Height="28"
                                          Text="192.168.x.x"
-                                         FontFamily="Consolas" FontSize="12"
+                                         FontFamily="Segoe UI" FontSize="12"
                                          VerticalContentAlignment="Center"
                                          HorizontalContentAlignment="Center"
-                                         Background="#0D1B14" Foreground="#A8D5BF"
-                                         BorderBrush="#1D3A28" BorderThickness="1"
+                                         Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
+                                         BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                                          Margin="0,0,6,0" />
                                 <TextBox x:Name="ClientPortBox"
                                          Width="60" Height="28"
                                          Text="5757"
-                                         FontFamily="Consolas" FontSize="12"
+                                         FontFamily="Segoe UI" FontSize="12"
                                          VerticalContentAlignment="Center"
                                          HorizontalContentAlignment="Center"
-                                         Background="#0D1B14" Foreground="#A8D5BF"
-                                         BorderBrush="#1D3A28" BorderThickness="1"
+                                         Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
+                                         BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                                          Margin="0,0,8,0" />
                                 <Button x:Name="ConnectClientButton"
                                         Content="REJOINDRE"
-                                        FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                        FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                                         Padding="12,6"
-                                        Background="#1A3A28" Foreground="#A8D5BF"
-                                        BorderBrush="#2D5A40" BorderThickness="1"
+                                        Background="{StaticResource BrushAccentDark}" Foreground="{StaticResource BrushTextPrimary}"
+                                        BorderBrush="{StaticResource BrushBorder}" BorderThickness="1"
                                         Cursor="Hand"
                                         Click="ConnectClientButton_Click" />
                             </StackPanel>
@@ -1161,10 +1225,10 @@
                     <!-- DÉCONNECTER -->
                     <Button x:Name="DisconnectButton"
                             Content="❌ DÉCONNECTER"
-                            FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                            FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
                             Padding="12,6" VerticalAlignment="Bottom"
-                            Background="#3D1010" Foreground="#FF6B6B"
-                            BorderBrush="#C0392B" BorderThickness="1"
+                            Background="{StaticResource BrushRoseDark}" Foreground="{StaticResource BrushRose}"
+                            BorderBrush="{StaticResource BrushDisabledBorder}" BorderThickness="1"
                             Cursor="Hand"
                             Visibility="Collapsed"
                             Click="DisconnectButton_Click" />
@@ -1181,11 +1245,11 @@
       <StackPanel Margin="24,20,24,20" MaxWidth="640" HorizontalAlignment="Left">
 
         <TextBlock Text="INTÉGRATION TWITCH / NIGHTBOT"
-                   FontFamily="Consolas" FontSize="16" FontWeight="Bold"
+                   FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
                    Foreground="{StaticResource BrushTextPrimary}"
                    Margin="0,0,0,4" />
         <TextBlock Text="Met automatiquement à jour la commande Nightbot avec la liste des manches spéciales à chaque clic ENREGISTRER / +4 / +5."
-                   FontFamily="Consolas" FontSize="12"
+                   FontFamily="Segoe UI" FontSize="12"
                    Foreground="{StaticResource BrushTextSecondary}"
                    TextWrapping="Wrap"
                    Margin="0,0,0,20" />
@@ -1206,7 +1270,7 @@
 
         <TextBlock x:Name="TwitchStatusText"
                    Text="Non connecté."
-                   FontFamily="Consolas" FontSize="12"
+                   FontFamily="Segoe UI" FontSize="12"
                    TextWrapping="Wrap"
                    Foreground="{StaticResource BrushTextSecondary}"
                    Margin="0,0,0,20" />
@@ -1219,11 +1283,11 @@
             <TextBlock Text="Commande envoyée (met à jour Nightbot via !editcom) :"
                        VerticalAlignment="Center"
                        Foreground="{StaticResource BrushTextSecondary}"
-                       FontFamily="Consolas" FontSize="12"
+                       FontFamily="Segoe UI" FontSize="12"
                        Margin="0,0,10,0" />
             <TextBox x:Name="TwitchCommandTemplateBox"
                      Width="220" Height="30"
-                     FontFamily="Consolas" FontSize="13"
+                     FontFamily="Segoe UI" FontSize="13"
                      VerticalContentAlignment="Center"
                      Background="{StaticResource BrushBgCard}"
                      Foreground="{StaticResource BrushTextPrimary}"
@@ -1235,7 +1299,7 @@
         <CheckBox x:Name="TwitchAutoSendCheck"
                   Content="Envoyer automatiquement dans le chat au clic ENREGISTRER / +4 / +5"
                   Foreground="{StaticResource BrushTextSecondary}"
-                  FontFamily="Consolas" FontSize="12"
+                  FontFamily="Segoe UI" FontSize="12"
                   Margin="0,0,0,16"
                   Checked="TwitchAutoSendCheck_Changed"
                   Unchecked="TwitchAutoSendCheck_Changed" />
@@ -1250,11 +1314,11 @@
             <TextBlock Text="Commande à écouter dans le chat :"
                        VerticalAlignment="Center"
                        Foreground="{StaticResource BrushTextSecondary}"
-                       FontFamily="Consolas" FontSize="12"
+                       FontFamily="Segoe UI" FontSize="12"
                        Margin="0,0,10,0" />
             <TextBox x:Name="TwitchListenCommandBox"
                      Width="120" Height="30"
-                     FontFamily="Consolas" FontSize="13"
+                     FontFamily="Segoe UI" FontSize="13"
                      VerticalContentAlignment="Center"
                      Background="{StaticResource BrushBgCard}"
                      Foreground="{StaticResource BrushTextPrimary}"
@@ -1266,7 +1330,7 @@
         <CheckBox x:Name="TwitchListenEnabledCheck"
                   Content="Répondre automatiquement quand un spectateur tape cette commande dans le chat"
                   Foreground="{StaticResource BrushTextSecondary}"
-                  FontFamily="Consolas" FontSize="12"
+                  FontFamily="Segoe UI" FontSize="12"
                   Checked="TwitchListenEnabledCheck_Changed"
                   Unchecked="TwitchListenEnabledCheck_Changed" />
 
@@ -1278,11 +1342,11 @@
       <StackPanel Margin="24,20,24,20" MaxWidth="640" HorizontalAlignment="Left">
 
         <TextBlock Text="RESET TRACKER (BO1)"
-                   FontFamily="Consolas" FontSize="16" FontWeight="Bold"
+                   FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
                    Foreground="{StaticResource BrushTextPrimary}"
                    Margin="0,0,0,4" />
         <TextBlock Text="Estime le temps restant avant un 'reset' de partie à très haute manche (débordement du compteur interne du jeu)."
-                   FontFamily="Consolas" FontSize="12"
+                   FontFamily="Segoe UI" FontSize="12"
                    Foreground="{StaticResource BrushTextSecondary}"
                    TextWrapping="Wrap"
                    Margin="0,0,0,16" />
@@ -1292,7 +1356,7 @@
                 BorderThickness="1" CornerRadius="8"
                 Padding="14,12" Margin="0,0,0,20">
             <TextBlock TextWrapping="Wrap"
-                       FontFamily="Consolas" FontSize="11"
+                       FontFamily="Segoe UI" FontSize="11"
                        Foreground="{StaticResource BrushTextSecondary}">
                 <Run Text="⚠ Ce tracker lit deux valeurs en mémoire de BlackOps.exe (jamais d'écriture, aucune modification du jeu). "/>
                 <Run Text="Il reste éteint par défaut : active-le uniquement quand tu en as besoin, et désactive-le après pour éviter toute interaction inutile avec le jeu."/>
@@ -1315,7 +1379,7 @@
             <StackPanel>
                 <TextBlock x:Name="ResetTrackerStatusText"
                            Text="En attente de BlackOps.exe ou de Plutonium..."
-                           FontFamily="Consolas" FontSize="13" FontWeight="Bold"
+                           FontFamily="Segoe UI" FontSize="13" FontWeight="Bold"
                            Foreground="{StaticResource BrushAccentLight}"
                            Margin="0,0,0,12" />
 
@@ -1332,20 +1396,20 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Level time (ticks) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,6"/>
-                    <TextBlock x:Name="ResetTrackerLevelTimeText" Grid.Row="0" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Level time (ticks) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="ResetTrackerLevelTimeText" Grid.Row="0" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Entités sur la map :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,6"/>
-                    <TextBlock x:Name="ResetTrackerEntityCountText" Grid.Row="1" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Entités sur la map :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="ResetTrackerEntityCountText" Grid.Row="1" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Snapshot (dernière minute) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,6"/>
-                    <TextBlock x:Name="ResetTrackerSnapshotText" Grid.Row="2" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Snapshot (dernière minute) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="ResetTrackerSnapshotText" Grid.Row="2" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
 
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Temps de session :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Consolas" FontSize="12" Margin="0,0,0,6"/>
-                    <TextBlock x:Name="ResetTrackerSessionTimeText" Grid.Row="3" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Temps de session :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="ResetTrackerSessionTimeText" Grid.Row="3" Grid.Column="1" Text="—" Foreground="{StaticResource BrushTextPrimary}" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold" Margin="0,0,0,6"/>
 
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Temps avant reset (est.) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Consolas" FontSize="12"/>
-                    <TextBlock x:Name="ResetTrackerEstimateText" Grid.Row="4" Grid.Column="1" Text="—" Foreground="{StaticResource BrushAccentLight}" FontFamily="Consolas" FontSize="13" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Temps avant reset (est.) :" Foreground="{StaticResource BrushTextSecondary}" FontFamily="Segoe UI" FontSize="12"/>
+                    <TextBlock x:Name="ResetTrackerEstimateText" Grid.Row="4" Grid.Column="1" Text="—" Foreground="{StaticResource BrushAccentLight}" FontFamily="Segoe UI" FontSize="13" FontWeight="Bold"/>
                 </Grid>
             </StackPanel>
         </Border>
@@ -1358,11 +1422,11 @@
       <StackPanel Margin="24,20,24,20" MaxWidth="640" HorizontalAlignment="Left">
 
         <TextBlock Text="ZOMBIES PAR MANCHE"
-                   FontFamily="Consolas" FontSize="16" FontWeight="Bold"
+                   FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
                    Foreground="{StaticResource BrushTextPrimary}"
                    Margin="0,0,0,4" />
         <TextBlock Text="Nombre de zombies à tuer à la manche en cours, selon le nombre de joueurs. S'affiche aussi dans l'overlay OBS, en dessous des manches spéciales, et est modifiable directement depuis l'overlay."
-                   FontFamily="Consolas" FontSize="12"
+                   FontFamily="Segoe UI" FontSize="12"
                    Foreground="{StaticResource BrushTextSecondary}"
                    TextWrapping="Wrap"
                    Margin="0,0,0,20" />
@@ -1374,19 +1438,19 @@
                 Padding="3" Margin="0,0,0,20"
                 HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
-                <ToggleButton x:Name="ZombiesPlayers1Btn" Content="1 JOUEUR" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                <ToggleButton x:Name="ZombiesPlayers1Btn" Content="1 JOUEUR" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                               Padding="14,5" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextSecondary}"
                               BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                               Click="ZombiesPlayersBtn_Click" />
-                <ToggleButton x:Name="ZombiesPlayers2Btn" Content="2 JOUEURS" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                <ToggleButton x:Name="ZombiesPlayers2Btn" Content="2 JOUEURS" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                               Padding="14,5" Margin="4,0,0,0" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextSecondary}"
                               BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                               Click="ZombiesPlayersBtn_Click" />
-                <ToggleButton x:Name="ZombiesPlayers3Btn" Content="3 JOUEURS" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                <ToggleButton x:Name="ZombiesPlayers3Btn" Content="3 JOUEURS" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                               Padding="14,5" Margin="4,0,0,0" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextSecondary}"
                               BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                               Click="ZombiesPlayersBtn_Click" />
-                <ToggleButton x:Name="ZombiesPlayers4Btn" Content="4 JOUEURS" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+                <ToggleButton x:Name="ZombiesPlayers4Btn" Content="4 JOUEURS" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                               Padding="14,5" Margin="4,0,0,0" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextSecondary}"
                               BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                               Click="ZombiesPlayersBtn_Click" />
@@ -1397,7 +1461,7 @@
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Center">
             <TextBox x:Name="ZombiesRoundInput"
                      Width="60" Height="32"
-                     FontFamily="Consolas" FontSize="14"
+                     FontFamily="Segoe UI" FontSize="14"
                      VerticalContentAlignment="Center"
                      HorizontalContentAlignment="Center"
                      Background="{StaticResource BrushBgCard}"
@@ -1407,24 +1471,24 @@
                      Margin="0,0,8,0"
                      MaxLength="4"
                      PreviewTextInput="ZombiesRoundInput_PreviewTextInput" />
-            <Button x:Name="ZombiesSetRoundButton" Content="ALLER À" FontFamily="Consolas" FontSize="12" FontWeight="Bold"
+            <Button x:Name="ZombiesSetRoundButton" Content="ALLER À" FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
                     Padding="12,8" Margin="0,0,16,0" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
                     BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                     Click="ZombiesSetRoundButton_Click" />
-            <Button x:Name="ZombiesRoundMinusBtn" Content="− 1" FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+            <Button x:Name="ZombiesRoundMinusBtn" Content="− 1" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold"
                     Padding="16,8" Background="{StaticResource BrushBgCard}" Foreground="{StaticResource BrushTextPrimary}"
                     BorderBrush="{StaticResource BrushBorder}" BorderThickness="1" Cursor="Hand"
                     Click="ZombiesRoundMinusBtn_Click" />
-            <TextBlock x:Name="ZombiesRoundText" Text="1" FontFamily="Consolas" FontSize="22" FontWeight="Bold"
+            <TextBlock x:Name="ZombiesRoundText" Text="1" FontFamily="Segoe UI" FontSize="22" FontWeight="Bold"
                        Foreground="{StaticResource BrushAccentLight}" VerticalAlignment="Center"
                        Margin="18,0,18,0" MinWidth="50" TextAlignment="Center" />
-            <Button x:Name="ZombiesRoundPlusBtn" Content="+ 1" FontFamily="Consolas" FontSize="14" FontWeight="Bold"
+            <Button x:Name="ZombiesRoundPlusBtn" Content="+ 1" FontFamily="Segoe UI" FontSize="14" FontWeight="Bold"
                     Padding="16,8" Background="{StaticResource BrushAccentDark}" Foreground="{StaticResource BrushAccentLight}"
                     BorderBrush="{StaticResource BrushAccent}" BorderThickness="1" Cursor="Hand"
                     Click="ZombiesRoundPlusBtn_Click" />
-            <Button x:Name="ZombiesRoundResetBtn" Content="RÉINITIALISER" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
-                    Padding="12,8" Margin="16,0,0,0" Background="#3D1010" Foreground="#FF6B6B"
-                    BorderBrush="#C0392B" BorderThickness="1" Cursor="Hand"
+            <Button x:Name="ZombiesRoundResetBtn" Content="RÉINITIALISER" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                    Padding="12,8" Margin="16,0,0,0" Background="{StaticResource BrushRoseDark}" Foreground="{StaticResource BrushRose}"
+                    BorderBrush="{StaticResource BrushDisabledBorder}" BorderThickness="1" Cursor="Hand"
                     Click="ZombiesRoundResetBtn_Click" />
         </StackPanel>
 
@@ -1435,15 +1499,15 @@
                 HorizontalAlignment="Left">
             <StackPanel Orientation="Horizontal">
                 <StackPanel Margin="0,0,28,0">
-                    <TextBlock Text="ZOMBIES À TUER" FontFamily="Consolas" FontSize="11"
+                    <TextBlock Text="ZOMBIES À TUER" FontFamily="Segoe UI" FontSize="11"
                                Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4" />
-                    <TextBlock x:Name="ZombiesCountText" Text="—" FontFamily="Consolas" FontSize="36" FontWeight="Bold"
+                    <TextBlock x:Name="ZombiesCountText" Text="—" FontFamily="Segoe UI" FontSize="36" FontWeight="Bold"
                                Foreground="{StaticResource BrushAccentLight}" />
                 </StackPanel>
                 <StackPanel>
-                    <TextBlock Text="HORDES" FontFamily="Consolas" FontSize="11"
+                    <TextBlock Text="HORDES" FontFamily="Segoe UI" FontSize="11"
                                Foreground="{StaticResource BrushTextSecondary}" Margin="0,0,0,4" />
-                    <TextBlock x:Name="ZombiesHordesText" Text="—" FontFamily="Consolas" FontSize="36" FontWeight="Bold"
+                    <TextBlock x:Name="ZombiesHordesText" Text="—" FontFamily="Segoe UI" FontSize="36" FontWeight="Bold"
                                Foreground="{StaticResource BrushAccentLight}" />
                 </StackPanel>
             </StackPanel>

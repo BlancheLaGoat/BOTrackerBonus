@@ -1777,8 +1777,8 @@ public partial class MainWindow : Window
         {
             bool active = name == tab;
             btn.IsChecked  = active;
-            btn.Background = active ? Brush("BrushAccentDark") : Brush("BrushBgCard");
-            btn.Foreground = active ? Brush("BrushAccentLight") : Brush("BrushTextSecondary");
+            btn.Background = active ? Brush("BrushAccent")   : Brush("BrushBgCard");
+            btn.Foreground = active ? Brush("BrushAccentFg") : Brush("BrushTextSecondary");
             btn.BorderBrush = active ? Brush("BrushAccent") : Brush("BrushBorder");
         }
 
