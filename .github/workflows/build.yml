@@ -5,6 +5,10 @@ on:
     branches: [ "main" ]
   workflow_dispatch:      # permet aussi de lancer la compilation manuellement depuis l'onglet Actions
 
+concurrency:            # une seule publication à la fois : une ancienne compilation ne peut pas écraser une plus récente
+  group: release-latest
+  cancel-in-progress: false
+
 permissions:
   contents: write        # nécessaire pour pouvoir créer/mettre à jour une Release
 
@@ -29,6 +33,7 @@ jobs:
           --self-contained true
           -p:PublishSingleFile=true
           -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:Version=1.0.${{ github.run_number }}
           -o publish
 
       - name: Mettre le .exe à disposition en téléchargement (artifact interne)
@@ -41,6 +46,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "Dernière version"
+          name: "Dernière version — v1.0.${{ github.run_number }}"
           body: "Compilation automatique la plus récente. Lien direct ci-dessous."
           files: publish/BlackOpsTracker.exe

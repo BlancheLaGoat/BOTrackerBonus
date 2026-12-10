@@ -1722,7 +1722,37 @@ public partial class MainWindow : Window
 
         LoadTwitchConfig();
         InitTwitchUiFromConfig();
+
+        // Vérifie en arrière-plan s'il existe une version plus récente sur GitHub (ne bloque jamais).
+        Loaded += async (_, _) => await CheckForUpdateAsync();
     }
+
+    // ----------------------------------------------------------------
+    //  ALERTE NOUVELLE VERSION
+    // ----------------------------------------------------------------
+    private async Task CheckForUpdateAsync()
+    {
+        var current = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+        if (!UpdateChecker.ShouldCheck(current)) return; // compilation locale (1.0.0) : rien à vérifier
+
+        var latest = await UpdateChecker.FetchLatestVersionAsync();
+        if (latest == null || !UpdateChecker.IsNewer(latest, current!)) return;
+
+        UpdateBannerText.Text = $"Nouvelle version disponible (v{latest.ToString(3)})";
+        UpdateBanner.Visibility = Visibility.Visible;
+    }
+
+    private void UpdateBannerDownloadButton_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(UpdateChecker.ReleasePageUrl) { UseShellExecute = true });
+        }
+        catch { /* aucun navigateur disponible : on ignore */ }
+    }
+
+    private void UpdateBannerCloseButton_Click(object sender, RoutedEventArgs e)
+        => UpdateBanner.Visibility = Visibility.Collapsed;
 
     private void InitTwitchUiFromConfig()
     {

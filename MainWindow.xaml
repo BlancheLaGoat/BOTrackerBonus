@@ -97,6 +97,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <!-- Bouton de langue FR / EN (affiche la langue courante, clic = bascule) -->
             <Button x:Name="LangButton"
@@ -223,6 +224,31 @@
                         Cursor="Hand"
                         Click="ResetAllButton_Click" />
             </StackPanel>
+            <!-- Bandeau "nouvelle version disponible" (affiché par UpdateChecker au lancement) -->
+            <Border x:Name="UpdateBanner" Grid.Row="2" Visibility="Collapsed"
+                    Margin="0,14,0,0" Padding="16,8,8,8" CornerRadius="12"
+                    Background="{StaticResource BrushAccentDark}"
+                    BorderBrush="{StaticResource BrushAccent}" BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <Button x:Name="UpdateBannerCloseButton" DockPanel.Dock="Right"
+                            Content="✕" ToolTip="Masquer"
+                            FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
+                            Padding="10,5" Margin="6,0,0,0"
+                            Background="Transparent" Foreground="{StaticResource BrushTextSecondary}"
+                            BorderThickness="0" Cursor="Hand"
+                            Click="UpdateBannerCloseButton_Click" />
+                    <Button x:Name="UpdateBannerDownloadButton" DockPanel.Dock="Right"
+                            Content="TÉLÉCHARGER"
+                            FontFamily="Segoe UI" FontSize="12" FontWeight="Bold"
+                            Padding="14,5"
+                            Background="{StaticResource BrushAccent}" Foreground="{StaticResource BrushAccentFg}"
+                            BorderBrush="{StaticResource BrushAccent}" BorderThickness="1" Cursor="Hand"
+                            Click="UpdateBannerDownloadButton_Click" />
+                    <TextBlock x:Name="UpdateBannerText" VerticalAlignment="Center"
+                               FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrushAccentLight}" TextWrapping="Wrap" />
+                </DockPanel>
+            </Border>
         </Grid>
         <Rectangle Grid.Row="1" Fill="{StaticResource BrushBorder}" Margin="0,0,0,0" />
     </Grid>

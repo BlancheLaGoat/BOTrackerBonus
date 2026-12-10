@@ -8,6 +8,8 @@
     <UseWPF>true</UseWPF>
 	<AssemblyName>BlackOpsTracker</AssemblyName>
     <RootNamespace>BO1Tracker</RootNamespace>
+    <!-- Version : 1.0.0 en local ; GitHub Actions la remplace par 1.0.<numéro de build> -->
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <!-- Images embarquées dans l'exécutable -->
